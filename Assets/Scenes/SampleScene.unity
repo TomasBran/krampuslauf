@@ -317,8 +317,8 @@ ParticleSystem:
     startColor:
       serializedVersion: 2
       minMaxState: 2
-      minColor: {r: 0.4811321, g: 0.4811321, b: 0.4811321, a: 0.078431375}
-      maxColor: {r: 0.7075472, g: 0.7075472, b: 0.7075472, a: 0.078431375}
+      minColor: {r: 0.4811321, g: 0.4811321, b: 0.4811321, a: 0.15686275}
+      maxColor: {r: 0.7075472, g: 0.7075472, b: 0.7075472, a: 0.15686275}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -1362,7 +1362,7 @@ ParticleSystem:
     strength:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 0.05
+      scalar: 0.5
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -2742,8 +2742,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 838c5a3963a153e46934766b0302c984, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SectionSpawner
+  _player: {fileID: 666494684}
   _sectionPrefab: {fileID: 1900139598419364515, guid: 1dc3654237172a54ba1bb50bbbfa7bee, type: 3}
   _firstSection: {fileID: 1900139598419364515, guid: 1dc3654237172a54ba1bb50bbbfa7bee, type: 3}
+  _spawnAheadDistance: 100
+  _despawnBehindDistance: 30
   _obstacles:
   - {fileID: 2342651780324083525, guid: 9b190c39ab418fd4e89f9ec08635ba60, type: 3}
   - {fileID: 2776611797414959884, guid: 358f5aa866f3f8a48b509d37ade071fe, type: 3}
@@ -2834,7 +2837,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
   _inputs: {fileID: 666494685}
   _player: {fileID: 666494684}
-  _sensitivity: 8
+  _sensitivity: 16
   _upAngleLimit: 40
   _downAngleLimit: 45
   _horizontalAngleLimit: 60
@@ -2869,7 +2872,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f9b62f2749e7894dbfd340f92ad730f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  _maxLives: 3
+  _maxLives: 1
 --- !u!114 &666494689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2885,7 +2888,8 @@ MonoBehaviour:
   _inputs: {fileID: 666494685}
   _rb: {fileID: 666494690}
   _health: {fileID: 666494688}
-  _lateralDistance: 10
+  _lateralDistance: 7.5
+  _laneChangeDuration: 0.5
   _pathAmmount: 3
   _initialSpeed: 5
   _maxSpeed: 12

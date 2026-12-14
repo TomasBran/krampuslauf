@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -17,6 +18,9 @@ public class PlayerMovement : MonoBehaviour
     private float _lateralDistance;
 
     [SerializeField]
+    private float _laneChangeDuration = 0.5f;
+
+    [SerializeField]
     private int _pathAmmount;
 
     [Header("Fordward Movement")]
@@ -34,6 +38,7 @@ public class PlayerMovement : MonoBehaviour
     private float _initialSpeedPosition;
     private float _currentSpeed;
     private bool _canMove;
+    private bool _isChangingLane;
 
     void OnDrawGizmosSelected()
     {
@@ -58,13 +63,13 @@ public class PlayerMovement : MonoBehaviour
     void OnEnable()
     {
         _inputs.OnPositionSwitch += SwitchPosition;
-        _health.OnHit += ResetSpeed;
+        _health.TookDamage += ResetSpeed;
     }
 
     void OnDisable()
     {
         _inputs.OnPositionSwitch -= SwitchPosition;
-        _health.OnHit -= ResetSpeed;
+        _health.TookDamage -= ResetSpeed;
     }
 
     void FixedUpdate()
@@ -98,20 +103,48 @@ public class PlayerMovement : MonoBehaviour
 
     private void SwitchPosition(int axis)
     {
-        if (!_canMove)
+        if (!_canMove || _isChangingLane)
             return;
 
-        if (_positionIndex + axis > _pathAmmount - 1)
-            return;
-        if (_positionIndex + axis < 0)
+        if (axis != -1 && axis != 1)
             return;
 
-        _positionIndex += axis;
+        int targetIndex = _positionIndex + axis;
 
-        Vector3 pos = transform.position;
-        pos.x = _positions[_positionIndex];
-        transform.position = pos;
-        _rb.position = pos;
+        if (targetIndex < 0 || targetIndex >= _pathAmmount)
+            return;
+
+        _positionIndex = targetIndex;
+        StartCoroutine(MoveToPosition(_positions[targetIndex]));
+    }
+
+    private IEnumerator MoveToPosition(float targetX)
+    {
+        _isChangingLane = true;
+
+        float startX = _rb.position.x;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < _laneChangeDuration)
+        {
+            elapsedTime += Time.deltaTime;
+
+            float t = elapsedTime / _laneChangeDuration;
+            float newX = Mathf.Lerp(startX, targetX, t);
+
+            Vector3 position = _rb.position;
+            position.x = newX;
+
+            _rb.MovePosition(position);
+
+            yield return new WaitForFixedUpdate();
+        }
+
+        Vector3 finalPosition = _rb.position;
+        finalPosition.x = targetX;
+        _rb.MovePosition(finalPosition);
+
+        _isChangingLane = false;
     }
 
     private void UpdateSpeed()

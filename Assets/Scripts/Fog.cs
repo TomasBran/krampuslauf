@@ -13,7 +13,7 @@ public class Fog : MonoBehaviour
     private void FollowPlayer()
     {
         transform.position = new Vector3(
-            _player.position.x,
+            transform.position.x,
             _player.position.y,
             _player.position.z
         );

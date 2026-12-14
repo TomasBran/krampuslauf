@@ -1,12 +1,13 @@
 using System;
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, IDamageable
 {
-    public event Action OnHit;
+    public event Action TookDamage;
 
     [Header("Settings")]
-    [SerializeField] private int _maxLives;
+    [SerializeField]
+    private int _maxLives;
 
     private int _currentHealth;
     private bool _isDead;
@@ -22,14 +23,15 @@ public class PlayerHealth : MonoBehaviour
         _isDead = false;
     }
 
-    public void Hit()
+    public void TakeDamage()
     {
-        if(_isDead) return;
+        if (_isDead)
+            return;
 
         _currentHealth--;
-        OnHit?.Invoke();
+        TookDamage?.Invoke();
 
-        if(_currentHealth <= 0)
+        if (_currentHealth <= 0)
         {
             _isDead = true;
         }

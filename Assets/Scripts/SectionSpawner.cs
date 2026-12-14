@@ -36,22 +36,31 @@ public class SectionSpawner : MonoBehaviour
     private float _sectionLength;
     private float _nextSpawnZ;
 
-    private GameObject _lastSection;
-
     private void Start()
     {
-        Transform floor = _firstSection.transform.Find("Floor");
-        _sectionLength = floor.GetComponent<Renderer>().bounds.size.z;
-
-        _activeSections.Add(_firstSection);
-        _nextSpawnZ = _firstSection.transform.position.z + _sectionLength;
-
+        SpawnFirstSection();
         UpdateSections();
     }
 
     private void Update()
     {
         UpdateSections();
+    }
+
+    private void SpawnFirstSection()
+    {
+        GameObject firstSection = Instantiate(
+            _firstSection,
+            _firstSection.transform.position,
+            Quaternion.identity,
+            transform
+        );
+
+        Transform floor = firstSection.transform.Find("Floor");
+        _sectionLength = floor.GetComponent<Renderer>().bounds.size.z;
+
+        _activeSections.Add(firstSection);
+        _nextSpawnZ = firstSection.transform.position.z + _sectionLength;
     }
 
     private void UpdateSections()
@@ -102,7 +111,7 @@ public class SectionSpawner : MonoBehaviour
             if (sectionEndZ < despawnZ)
             {
                 _activeSections.RemoveAt(i);
-                DestroyImmediate(section, true);
+                Destroy(section);
             }
         }
     }
