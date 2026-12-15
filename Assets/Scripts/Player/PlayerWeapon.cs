@@ -7,6 +7,8 @@ public class PlayerWeapon : MonoBehaviour
     [SerializeField]
     private Transform _camera;
 
+    [SerializeField] private Animator _handAnimator;
+
     [SerializeField]
     private PlayerInputs _inputs;
 
@@ -40,6 +42,8 @@ public class PlayerWeapon : MonoBehaviour
             return;
 
         _shootCooldown = _cooldown;
+
+        _handAnimator.SetTrigger("Shoot");
 
         Color debugColor = Color.red;
 
