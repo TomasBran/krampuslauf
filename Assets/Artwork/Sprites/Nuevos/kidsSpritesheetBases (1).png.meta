@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 878198f188ce2764eb58afadc9831c4b
+guid: d6f54d8878cada447b7b657eda534b2a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2653783014012090657
-    second: kidsSpritesheetHair (1)_0
+      213: -6790133842876310958
+    second: kidsSpritesheetBases (1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,89 +102,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: kidsSpritesheetHair (1)_0
+      name: kidsSpritesheetBases (1)_0
       rect:
         serializedVersion: 2
-        x: 720
+        x: 0
         y: 810
         width: 720
         height: 810
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.5120357, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fd608dab86edb2bd0800000000000000
-      internalID: -2653783014012090657
+      spriteID: 25adffdde3994c1a0800000000000000
+      internalID: -6790133842876310958
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kidsSpritesheetHair (1)_1
+      name: kidsSpritesheetBases (1)_1
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 810
+        width: 720
+        height: 810
+      alignment: 9
+      pivot: {x: 0.47936708, y: 0.49847156}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1900abdac19e2874a86b0c5868e290b6
+      internalID: 1683356701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kidsSpritesheetBases (1)_2
       rect:
         serializedVersion: 2
         x: 1440
         y: 810
         width: 720
         height: 810
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.400275, y: 0.5030567}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd74f97b7a5f8804ebd77c3a9399decd
-      internalID: -2057865788
+      spriteID: 23424cdf85958f8489125621dce677ee
+      internalID: 862320455
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kidsSpritesheetHair (1)_2
+      name: kidsSpritesheetBases (1)_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 720
+        height: 810
+      alignment: 9
+      pivot: {x: 0.5049287, y: 0.61536777}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 860ddccd75c1efa478d73634049ad0c2
+      internalID: -85708604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kidsSpritesheetBases (1)_4
       rect:
         serializedVersion: 2
         x: 720
         y: 0
         width: 720
         height: 810
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.48028532, y: 0.60806596}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8029ead438db23941a41c62ed17fa716
-      internalID: -217131669
+      spriteID: 427ca87385368b645a47d77a499432f5
+      internalID: -235237007
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kidsSpritesheetHair (1)_3
+      name: kidsSpritesheetBases (1)_5
       rect:
         serializedVersion: 2
         x: 1440
         y: 0
         width: 720
         height: 810
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.3964981, y: 0.6051454}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6490cea7410e3f449e8d21254385d12
-      internalID: -425588033
+      spriteID: 2ebd5632192595045b762dbab4eb08fa
+      internalID: 1007379545
       vertices: []
       indices: 
       edges: []
@@ -193,7 +237,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 322ad8ea73240fd44bfaaa8e4e16de12
+    spriteID: 75178144bfa71f44389fbb6841becba6
     internalID: 0
     vertices: []
     indices: 
@@ -205,10 +249,12 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":2.0},"gridSpriteSize":{"x":720.0,"y":810.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      kidsSpritesheetHair (1)_0: -2653783014012090657
-      kidsSpritesheetHair (1)_1: -2057865788
-      kidsSpritesheetHair (1)_2: -217131669
-      kidsSpritesheetHair (1)_3: -425588033
+      kidsSpritesheetBases (1)_0: -6790133842876310958
+      kidsSpritesheetBases (1)_1: 1683356701
+      kidsSpritesheetBases (1)_2: 862320455
+      kidsSpritesheetBases (1)_3: -85708604
+      kidsSpritesheetBases (1)_4: -235237007
+      kidsSpritesheetBases (1)_5: 1007379545
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

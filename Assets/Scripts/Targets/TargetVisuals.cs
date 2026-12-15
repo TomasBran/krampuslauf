@@ -18,6 +18,7 @@ public class TargetVisuals : MonoBehaviour
     [SerializeField] private Sprite[] _randomFace;
     [SerializeField] private Sprite[] _randomFaceHit;
 
+    [ContextMenu("Randomize")]
     public void GenerateChild()
     {
         int randomBody = Random.Range(0, _randomBodies.Length);

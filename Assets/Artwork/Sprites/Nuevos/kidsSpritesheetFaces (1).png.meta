@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0619e8aa94452214b9921f32fc2cb1cc
+guid: 95fc5414059cb0040a5739f8cb242d51
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8250439117160589254
-    second: NinosVariantes_0
+      213: -3961876341269101643
+    second: kidsSpritesheetFaces (1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -53,7 +53,7 @@ TextureImporter:
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: NinosVariantes_0
+      name: kidsSpritesheetFaces (1)_0
       rect:
         serializedVersion: 2
-        x: 263
-        y: 966
-        width: 770
-        height: 632
+        x: 360
+        y: 810
+        width: 360
+        height: 405
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,20 +117,130 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6c728531aa27f7270800000000000000
-      internalID: 8250439117160589254
+      spriteID: 5b381a265769409c0800000000000000
+      internalID: -3961876341269101643
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NinosVariantes_1
+      name: kidsSpritesheetFaces (1)_1
       rect:
         serializedVersion: 2
-        x: 1031
-        y: 997
-        width: 346
-        height: 577
+        x: 720
+        y: 810
+        width: 360
+        height: 405
+      alignment: 9
+      pivot: {x: 0.45793524, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46bcdbd6c3f7a3140967f5446170fe25
+      internalID: -862201938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kidsSpritesheetFaces (1)_2
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 810
+        width: 360
+        height: 405
+      alignment: 9
+      pivot: {x: 0.41937596, y: 0.5124635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec415f5ed059558499cc601919621b50
+      internalID: 1346071679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kidsSpritesheetFaces (1)_3
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 810
+        width: 360
+        height: 405
+      alignment: 9
+      pivot: {x: 0.33524644, y: 0.50934774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f8dabb16e110af4bb26d5db2dade30f
+      internalID: 1610010882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kidsSpritesheetFaces (1)_4
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 810
+        width: 360
+        height: 405
+      alignment: 9
+      pivot: {x: 0.30007255, y: 0.50748277}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6649ca4acf621fd4086485a862701ec9
+      internalID: 1508832004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kidsSpritesheetFaces (1)_5
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 810
+        width: 360
+        height: 405
+      alignment: 9
+      pivot: {x: 0.3547899, y: 0.4738108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbf7dfd85c9511344b820b6a726e4049
+      internalID: 1875413919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kidsSpritesheetFaces (1)_6
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 405
+        width: 360
+        height: 405
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -139,206 +249,118 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b4c42a5223bac349a7be9b359cade3f
-      internalID: 2011236127
+      spriteID: 481c2678a3ac6f74c9284390eded7d26
+      internalID: -955630980
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NinosVariantes_2
+      name: kidsSpritesheetFaces (1)_7
       rect:
         serializedVersion: 2
-        x: 1433
-        y: 896
-        width: 575
-        height: 678
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 720
+        y: 405
+        width: 360
+        height: 405
+      alignment: 9
+      pivot: {x: 0.4614407, y: 0.49376824}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5795be122f20b249a690928ebdf73ae
-      internalID: -2035824576
+      spriteID: dbcee9470bf574843bfd40def99a2c10
+      internalID: 1159344625
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NinosVariantes_3
+      name: kidsSpritesheetFaces (1)_8
       rect:
         serializedVersion: 2
-        x: 2092
-        y: 945
-        width: 321
-        height: 629
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 1080
+        y: 405
+        width: 360
+        height: 405
+      alignment: 9
+      pivot: {x: 0.4158705, y: 0.45326138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 66e471bf59210a4498718dde70e47cb6
-      internalID: 451543289
+      spriteID: 8d86200be73c6ef439fafb1dcfe8532c
+      internalID: 2031705541
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NinosVariantes_9
+      name: kidsSpritesheetFaces (1)_9
       rect:
         serializedVersion: 2
-        x: 1544
-        y: 496
-        width: 440
-        height: 300
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 1440
+        y: 405
+        width: 360
+        height: 405
+      alignment: 9
+      pivot: {x: 0.331741, y: 0.49688405}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dda779c5d41c95942b01b7fbfb8d61b9
-      internalID: -570907039
+      spriteID: ed39ffb2ca248e34ea0d7c861641b513
+      internalID: -887535427
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NinosVariantes_10
+      name: kidsSpritesheetFaces (1)_10
       rect:
         serializedVersion: 2
-        x: 2132
-        y: 483
-        width: 457
-        height: 347
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 1800
+        y: 405
+        width: 360
+        height: 405
+      alignment: 9
+      pivot: {x: 0.29375917, y: 0.5037414}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5b8d6d6e9a43144ca51bd9b5ad1201b
-      internalID: -1202943787
+      spriteID: c00047f1fa91e0b4faecaa299a29b6a6
+      internalID: -40960015
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NinosVariantes_23
+      name: kidsSpritesheetFaces (1)_11
       rect:
         serializedVersion: 2
-        x: 445
-        y: 574
-        width: 32
-        height: 6
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 2160
+        y: 405
+        width: 360
+        height: 405
+      alignment: 9
+      pivot: {x: 0.35268554, y: 0.44200936}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa1530e30550b9643a89299ec215e863
-      internalID: -474635143
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NinosVariantes_32
-      rect:
-        serializedVersion: 2
-        x: 1485
-        y: 107
-        width: 558
-        height: 345
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9aee1fac605c592498c77e84703e56c8
-      internalID: -824234783
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NinosVariantes_33
-      rect:
-        serializedVersion: 2
-        x: 2150
-        y: 198
-        width: 372
-        height: 250
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3c4546184c9fe63459d783656b169387
-      internalID: 1439145116
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NinosVariantes_39
-      rect:
-        serializedVersion: 2
-        x: 971
-        y: 265
-        width: 8
-        height: 4
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5cbbc79197cd90f4f824c2d58e1a5ade
-      internalID: -361174973
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NinosVariantes_47
-      rect:
-        serializedVersion: 2
-        x: 328
-        y: 552
-        width: 265
-        height: 264
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a02fd14a2576e984ebc2dc82c96291c1
-      internalID: 1673698762
+      spriteID: 3cceae1d90b21ff42b6f4016ce8b6907
+      internalID: -2020656072
       vertices: []
       indices: 
       edges: []
@@ -347,7 +369,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 90a9f6d451e8b3844862f79c9e39e127
+    spriteID: f9f029adcdf593c479629d9f21f9d1af
     internalID: 0
     vertices: []
     indices: 
@@ -357,56 +379,20 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":4.0},"gridSpriteSize":{"x":360.0,"y":405.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      NinosVariantes_0: 8250439117160589254
-      NinosVariantes_1: 2011236127
-      NinosVariantes_10: -1202943787
-      NinosVariantes_11: -451759547
-      NinosVariantes_12: 209926526
-      NinosVariantes_13: 430149514
-      NinosVariantes_14: 449444152
-      NinosVariantes_15: 108061700
-      NinosVariantes_16: -1047095369
-      NinosVariantes_17: 1460374435
-      NinosVariantes_18: 1280270908
-      NinosVariantes_19: -786280033
-      NinosVariantes_2: -2035824576
-      NinosVariantes_20: 439094699
-      NinosVariantes_21: -132089726
-      NinosVariantes_22: -1546998141
-      NinosVariantes_23: -474635143
-      NinosVariantes_24: 1604680918
-      NinosVariantes_25: -1123942353
-      NinosVariantes_26: -224467149
-      NinosVariantes_27: 1819849895
-      NinosVariantes_28: 1354727581
-      NinosVariantes_29: 2121329462
-      NinosVariantes_3: 451543289
-      NinosVariantes_30: -1585532804
-      NinosVariantes_31: 831378493
-      NinosVariantes_32: -824234783
-      NinosVariantes_33: 1439145116
-      NinosVariantes_34: 1390763351
-      NinosVariantes_35: 2041158906
-      NinosVariantes_36: -1986307697
-      NinosVariantes_37: -1880574286
-      NinosVariantes_38: -454032204
-      NinosVariantes_39: -361174973
-      NinosVariantes_4: 1332197130
-      NinosVariantes_40: -1387811437
-      NinosVariantes_41: 484120164
-      NinosVariantes_42: -1517924422
-      NinosVariantes_43: -996773143
-      NinosVariantes_44: 1683492446
-      NinosVariantes_45: 710795026
-      NinosVariantes_46: 1529577638
-      NinosVariantes_47: 1673698762
-      NinosVariantes_5: 1945704521
-      NinosVariantes_6: -162645900
-      NinosVariantes_7: -143787456
-      NinosVariantes_8: 1753090437
-      NinosVariantes_9: -570907039
+      kidsSpritesheetFaces (1)_0: -3961876341269101643
+      kidsSpritesheetFaces (1)_1: -862201938
+      kidsSpritesheetFaces (1)_10: -40960015
+      kidsSpritesheetFaces (1)_11: -2020656072
+      kidsSpritesheetFaces (1)_2: 1346071679
+      kidsSpritesheetFaces (1)_3: 1610010882
+      kidsSpritesheetFaces (1)_4: 1508832004
+      kidsSpritesheetFaces (1)_5: 1875413919
+      kidsSpritesheetFaces (1)_6: -955630980
+      kidsSpritesheetFaces (1)_7: 1159344625
+      kidsSpritesheetFaces (1)_8: 2031705541
+      kidsSpritesheetFaces (1)_9: -887535427
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
