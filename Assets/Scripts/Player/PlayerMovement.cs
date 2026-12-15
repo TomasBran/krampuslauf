@@ -118,8 +118,7 @@ public class PlayerMovement : MonoBehaviour
         _positionIndex = targetIndex;
         // StartCoroutine(MoveToPosition(_positions[targetIndex]));
         _isChangingLane = true;
-        transform
-            .DOMoveX(_positions[targetIndex], _laneChangeDuration, false)
+        _rb.DOMoveX(_positions[targetIndex], _laneChangeDuration)
             .OnComplete(() => _isChangingLane = false);
     }
 

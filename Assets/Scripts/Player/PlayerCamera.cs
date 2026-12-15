@@ -2,15 +2,25 @@ using UnityEngine;
 
 public class PlayerCamera : MonoBehaviour
 {
-    
     [Header("Inputs")]
-    [SerializeField] private PlayerInputs _inputs;
-    [SerializeField] private Transform _player;
+    [SerializeField]
+    private PlayerInputs _inputs;
+
+    [SerializeField]
+    private Transform _player;
+
     [Header("Config")]
-    [SerializeField] private float _sensitivity = 1;
-    [SerializeField] private float _upAngleLimit = 40;
-    [SerializeField] private float _downAngleLimit = 45;
-    [SerializeField] private float _horizontalAngleLimit = 60;
+    [SerializeField]
+    private float _sensitivity = 1;
+
+    [SerializeField]
+    private float _upAngleLimit = 40;
+
+    [SerializeField]
+    private float _downAngleLimit = 45;
+
+    [SerializeField]
+    private float _horizontalAngleLimit = 60;
 
     private float _verticalLookAngle;
     private float _horizontalLookAngle;
@@ -25,7 +35,6 @@ public class PlayerCamera : MonoBehaviour
     void Update()
     {
         ApplyCameraRotationMouse();
-        
     }
 
     public void ApplyCameraRotationMouse()
@@ -33,8 +42,12 @@ public class PlayerCamera : MonoBehaviour
         _verticalLookAngle += -_inputs.LookInput.y * _sensitivity * Time.deltaTime;
         _verticalLookAngle = Mathf.Clamp(_verticalLookAngle, -_upAngleLimit, _downAngleLimit);
 
-        _horizontalLookAngle += _inputs.LookInput.x * _sensitivity * Time.deltaTime; 
-        _horizontalLookAngle = Mathf.Clamp(_horizontalLookAngle, -_horizontalAngleLimit, _horizontalAngleLimit);
+        _horizontalLookAngle += _inputs.LookInput.x * _sensitivity * Time.deltaTime;
+        _horizontalLookAngle = Mathf.Clamp(
+            _horizontalLookAngle,
+            -_horizontalAngleLimit,
+            _horizontalAngleLimit
+        );
 
         transform.localRotation = Quaternion.Euler(_verticalLookAngle, 0, 0);
         _player.rotation = Quaternion.Euler(0, _horizontalLookAngle, 0);

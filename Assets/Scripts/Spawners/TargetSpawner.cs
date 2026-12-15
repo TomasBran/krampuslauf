@@ -3,19 +3,33 @@ using UnityEngine;
 [RequireComponent(typeof(Renderer))]
 public class TargetSpawner : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField]
     GameObject _targetPrefab;
 
-    [SerializeField]
-    [Range(0, 100)]
+    [Header("Configuration")]
+    [SerializeField, Range(0, 100)]
     private int _spawnChance = 100;
 
     private Renderer _planeRenderer;
 
-    void Start()
+    private void OnDrawGizmos()
+    {
+        if (_planeRenderer == null)
+            _planeRenderer = GetComponent<Renderer>();
+
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireCube(_planeRenderer.bounds.center, _planeRenderer.bounds.size);
+    }
+
+    void Awake()
     {
         _planeRenderer = GetComponent<Renderer>();
+    }
 
+    void OnEnable()
+    {
+        ClearTargets();
         SpawnTarget();
     }
 
@@ -43,5 +57,14 @@ public class TargetSpawner : MonoBehaviour
             bounds.max.y,
             Random.Range(bounds.min.z, bounds.max.z)
         );
+    }
+
+    private void ClearTargets()
+    {
+        foreach (Transform child in transform)
+        {
+            if (child.TryGetComponent<TargetController>(out _))
+                Services.Instance.PrefabPool.Release(child.gameObject);
+        }
     }
 }

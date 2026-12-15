@@ -63,18 +63,21 @@ public class ObstacleSpawner : MonoBehaviour
 
     private void ClearObstacles(GameObject section)
     {
-        Debug.Log($"Clearing section: {section.name}");
-        Debug.Log($"Children count: {section.transform.childCount}");
+        List<GameObject> obstaclesToRelease = new();
 
         foreach (Transform child in section.transform)
         {
-            Debug.Log($"Child found: {child.name}");
-
             bool isObstacle = System.Array.Exists(_obstacles, obstacle =>
                 child.name.StartsWith(obstacle.name)
             );
 
-            Debug.Log($"Is obstacle: {isObstacle}");
+            if (isObstacle)
+                obstaclesToRelease.Add(child.gameObject);
+        }
+
+        foreach (GameObject obstacle in obstaclesToRelease)
+        {
+            _prefabPool.Release(obstacle);
         }
     }
 }
