@@ -1,0 +1,107 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SectionSpawner : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField]
+    private Transform _player;
+
+    [SerializeField]
+    private GameObject _sectionPrefab;
+
+    [SerializeField]
+    private GameObject _firstSection;
+
+    [SerializeField]
+    private PrefabPool _prefabPool;
+
+    [SerializeField]
+    private ObstacleSpawner _obstacleSpawner;
+
+    [Header("Spawn Settings")]
+    [SerializeField]
+    private float _spawnAheadDistance = 100f;
+
+    [SerializeField]
+    private float _despawnBehindDistance = 30f;
+
+    private readonly List<GameObject> _activeSections = new();
+
+    private float _sectionLength;
+    private float _nextSpawnZ;
+
+    private void Start()
+    {
+        SpawnFirstSection();
+        UpdateSections();
+    }
+
+    private void Update()
+    {
+        UpdateSections();
+    }
+
+    private void UpdateSections()
+    {
+        SpawnSectionsAhead();
+        DespawnSectionsBehind();
+    }
+
+    private GameObject SpawnSection(GameObject prefabSection, Vector3 spawnPosition)
+    {
+        GameObject section = _prefabPool.Get(prefabSection, spawnPosition, transform);
+
+        Transform floor = section.transform.Find("Street");
+        _sectionLength = floor.GetComponent<Renderer>().bounds.size.z;
+
+        _activeSections.Add(section);
+        return section;
+    }
+
+    private void SpawnFirstSection()
+    {
+        SpawnSection(_firstSection, _firstSection.transform.position);
+    }
+
+    private void SpawnSectionsAhead()
+    {
+        float targetZ = _player.position.z + _spawnAheadDistance;
+
+        while (_nextSpawnZ < targetZ)
+        {
+            Vector3 spawnPosition = new(
+                _firstSection.transform.position.x,
+                _firstSection.transform.position.y,
+                _nextSpawnZ
+            );
+
+            GameObject section = SpawnSection(_sectionPrefab, spawnPosition);
+
+            Transform floor = section.transform.Find("Street");
+            float floorWidth = floor.GetComponent<Renderer>().bounds.size.x;
+
+            _obstacleSpawner.SpawnObstacles(section, floorWidth);
+
+            _nextSpawnZ += _sectionLength;
+        }
+    }
+
+    private void DespawnSectionsBehind()
+    {
+        float despawnZ = _player.position.z - _despawnBehindDistance;
+
+        for (int i = _activeSections.Count - 1; i >= 0; i--)
+        {
+            GameObject section = _activeSections[i];
+
+            float sectionEndZ = section.transform.position.z + _sectionLength;
+
+            if (sectionEndZ < despawnZ)
+            {
+                _activeSections.RemoveAt(i);
+                _prefabPool.Release(section);
+            }
+        }
+    }
+}

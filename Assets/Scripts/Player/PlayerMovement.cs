@@ -1,4 +1,5 @@
 using System.Collections;
+using DG.Tweening;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -115,36 +116,11 @@ public class PlayerMovement : MonoBehaviour
             return;
 
         _positionIndex = targetIndex;
-        StartCoroutine(MoveToPosition(_positions[targetIndex]));
-    }
-
-    private IEnumerator MoveToPosition(float targetX)
-    {
+        // StartCoroutine(MoveToPosition(_positions[targetIndex]));
         _isChangingLane = true;
-
-        float startX = _rb.position.x;
-        float elapsedTime = 0f;
-
-        while (elapsedTime < _laneChangeDuration)
-        {
-            elapsedTime += Time.deltaTime;
-
-            float t = elapsedTime / _laneChangeDuration;
-            float newX = Mathf.Lerp(startX, targetX, t);
-
-            Vector3 position = _rb.position;
-            position.x = newX;
-
-            _rb.MovePosition(position);
-
-            yield return new WaitForFixedUpdate();
-        }
-
-        Vector3 finalPosition = _rb.position;
-        finalPosition.x = targetX;
-        _rb.MovePosition(finalPosition);
-
-        _isChangingLane = false;
+        transform
+            .DOMoveX(_positions[targetIndex], _laneChangeDuration, false)
+            .OnComplete(() => _isChangingLane = false);
     }
 
     private void UpdateSpeed()
