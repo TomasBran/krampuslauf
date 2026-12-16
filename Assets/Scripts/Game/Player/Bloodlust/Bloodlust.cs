@@ -14,6 +14,7 @@ public class Bloodlust : MonoBehaviour
 
     private float _currentValue;
     private bool _isEnabled;
+    public float ClampedValue => _currentValue / _maxValue;
 
     void Awake()
     {
