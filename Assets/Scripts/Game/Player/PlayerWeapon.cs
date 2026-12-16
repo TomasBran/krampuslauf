@@ -1,20 +1,29 @@
-using System;
 using UnityEngine;
 
 public class PlayerWeapon : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private Transform _camera;
-    [SerializeField] private Bloodlust _bloodlust;
-    [SerializeField] private Animator _handAnimator;
-    [SerializeField] private PlayerInputs _inputs;
+    [SerializeField]
+    private Transform _camera;
+
+    [SerializeField]
+    private Bloodlust _bloodlust;
+
+    [SerializeField]
+    private Animator _handAnimator;
+
+    [SerializeField]
+    private PlayerInputs _inputs;
 
     [Header("Weapon Settings")]
-    [SerializeField] private float _range;
+    [SerializeField]
+    private float _range;
 
-    [SerializeField] private LayerMask _hitLayers;
+    [SerializeField]
+    private LayerMask _hitLayers;
 
-    [SerializeField] private float _cooldown;
+    [SerializeField]
+    private float _cooldown;
 
     private Vector3 RayDir => _camera.forward;
     private float _shootCooldown = 0;

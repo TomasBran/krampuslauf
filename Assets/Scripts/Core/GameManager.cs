@@ -12,29 +12,32 @@ public class GameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        //   _input.PausePressed += OnPausePressed;
+        _input.OnPause += OnPausePressed;
     }
 
     private void OnDisable()
     {
-        //   _input.PausePressed -= OnPausePressed;
+        _input.OnPause -= OnPausePressed;
     }
 
     private void Awake()
     {
-        State = GameState.MainMenu;
+        State = GameState.Playing;
+        UpdateCursor();
     }
 
     public void SetState(GameState state)
     {
         State = state;
 
+        UpdateCursor();
+
         StateChanged?.Invoke(state);
 
         Time.timeScale = state == GameState.Playing ? 1f : 0f;
     }
 
-    private void OnPausePressed()
+    public void OnPausePressed()
     {
         switch (State)
         {
@@ -50,5 +53,19 @@ public class GameManager : MonoBehaviour
             case GameState.MainMenu:
                 break;
         }
+    }
+
+    private void UpdateCursor()
+    {
+        bool isPlaying = State == GameState.Playing;
+
+        Cursor.visible = !isPlaying;
+        Cursor.lockState = isPlaying ? CursorLockMode.Locked : CursorLockMode.None;
+    }
+
+    public void GoToMainMenu()
+    {
+        SetState(GameState.MainMenu);
+        //Implementar escena de main menu
     }
 }

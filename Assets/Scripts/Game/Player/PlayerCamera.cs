@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class PlayerCamera : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField]
+    private GameManager _gameManager;
+
     [Header("Inputs")]
     [SerializeField]
     private PlayerInputs _inputs;
@@ -27,13 +31,15 @@ public class PlayerCamera : MonoBehaviour
 
     void Awake()
     {
-        Cursor.lockState = CursorLockMode.Locked;
         _verticalLookAngle = transform.localRotation.x;
         _horizontalLookAngle = _player.rotation.y;
     }
 
     void Update()
     {
+        if (_gameManager.State != GameState.Playing)
+            return;
+
         ApplyCameraRotationMouse();
     }
 

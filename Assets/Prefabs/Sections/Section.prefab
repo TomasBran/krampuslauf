@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5772631088228596133}
   - component: {fileID: 3950514754992509680}
   m_Layer: 0
-  m_Name: Sidewalk (1)
+  m_Name: ExtraSideWalk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 7664792955419894303}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalPosition: {x: -0, y: -0.01, z: 0}
   m_LocalScale: {x: 100, y: 240.3, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -282,6 +282,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Street
       objectReference: {fileID: 0}
+    - target: {fileID: -1700267377759986500, guid: 838b0d5151f17694fa79de1df27a1523, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3cdbba9a1340f1148a1ddf45be9cc29b, type: 2}
     - target: {fileID: -628371951063362432, guid: 838b0d5151f17694fa79de1df27a1523, type: 3}
       propertyPath: m_Name
       value: Sidewalk
@@ -290,6 +294,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Section
       objectReference: {fileID: 0}
+    - target: {fileID: 3336367076228762617, guid: 838b0d5151f17694fa79de1df27a1523, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336367076228762617, guid: 838b0d5151f17694fa79de1df27a1523, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3cdbba9a1340f1148a1ddf45be9cc29b, type: 2}
+    - target: {fileID: 3336367076228762617, guid: 838b0d5151f17694fa79de1df27a1523, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 79bc395d01f3b4d4a81dd530f2c664fc, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

@@ -19,6 +19,9 @@ public class SectionSpawner : MonoBehaviour
     [SerializeField]
     private ObstacleSpawner _obstacleSpawner;
 
+    [SerializeField]
+    private Material[] _materials;
+
     [Header("Spawn Settings")]
     [SerializeField]
     private float _spawnAheadDistance = 100f;
@@ -30,6 +33,7 @@ public class SectionSpawner : MonoBehaviour
 
     private float _sectionLength;
     private float _nextSpawnZ;
+    private int _materialIndex = 0;
 
     private void Start()
     {
@@ -52,6 +56,8 @@ public class SectionSpawner : MonoBehaviour
     {
         GameObject section = _prefabPool.Get(prefabSection, spawnPosition, transform);
 
+        ApplyMaterials(section);
+
         section.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
 
         Transform floor = section.transform.Find("Street");
@@ -59,6 +65,22 @@ public class SectionSpawner : MonoBehaviour
 
         _activeSections.Add(section);
         return section;
+    }
+
+    private void ApplyMaterials(GameObject section)
+    {
+        Renderer[] renderers = section.GetComponentsInChildren<Renderer>();
+        Material material = _materials[_materialIndex];
+
+        foreach (Renderer renderer in renderers)
+        {
+            if (renderer.transform.name != "Street" && renderer.transform.name != "Sidewalk")
+                continue;
+
+            renderer.sharedMaterial = material;
+        }
+
+        _materialIndex = (_materialIndex + 1) % _materials.Length;
     }
 
     private void SpawnFirstSection()

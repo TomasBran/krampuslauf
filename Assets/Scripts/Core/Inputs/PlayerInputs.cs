@@ -6,6 +6,7 @@ public class PlayerInputs : MonoBehaviour
 {
     public event Action<int> OnPositionSwitch;
     public event Action OnShoot;
+    public event Action OnPause;
 
     private GameInputs _inputs;
     public Vector2 LookInput { get; private set; }
@@ -24,6 +25,7 @@ public class PlayerInputs : MonoBehaviour
         _inputs.Player.Look.canceled += Look;
         _inputs.Player.Move.performed += PositionSwitch;
         _inputs.Player.Attack.performed += Shoot;
+        _inputs.Player.Pause.performed += Pause;
     }
 
     void OnDisable()
@@ -34,6 +36,7 @@ public class PlayerInputs : MonoBehaviour
         _inputs.Player.Look.canceled -= Look;
         _inputs.Player.Move.performed -= PositionSwitch;
         _inputs.Player.Attack.performed -= Shoot;
+        _inputs.Player.Pause.performed -= Pause;
     }
 
     private void Look(InputAction.CallbackContext context)
@@ -50,5 +53,10 @@ public class PlayerInputs : MonoBehaviour
     private void Shoot(InputAction.CallbackContext context)
     {
         OnShoot?.Invoke();
+    }
+
+    private void Pause(InputAction.CallbackContext context)
+    {
+        OnPause?.Invoke();
     }
 }
