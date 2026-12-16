@@ -11,7 +11,14 @@ public class TargetSpawner : MonoBehaviour
     [SerializeField, Range(0, 100)]
     private int _spawnChance = 100;
 
+    [SerializeField]
+    private float _spawnDistance = 30f;
+
+    private Transform _player;
     private Renderer _planeRenderer;
+    private bool _hasSpawned;
+    private bool _hasSpawnPoint;
+    private Vector3 _spawnPoint;
 
     private void OnDrawGizmos()
     {
@@ -25,15 +32,36 @@ public class TargetSpawner : MonoBehaviour
     void Awake()
     {
         _planeRenderer = GetComponent<Renderer>();
+        _player = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
     void OnEnable()
     {
         ClearTargets();
-        SpawnTarget();
+        _hasSpawned = false;
+        _hasSpawnPoint = false;
     }
 
-    private void SpawnTarget()
+    private void Update()
+    {
+        if (_hasSpawned)
+            return;
+        if (!_hasSpawnPoint)
+        {
+            _spawnPoint = GetRandomPoint();
+            _hasSpawnPoint = true;
+        }
+
+        float distance = _spawnPoint.z - _player.position.z;
+
+        if (distance <= _spawnDistance)
+        {
+            SpawnTarget(_spawnPoint);
+            _hasSpawned = true;
+        }
+    }
+
+    private void SpawnTarget(Vector3 spawnPoint)
     {
         if (!_planeRenderer || !_targetPrefab)
             return;
@@ -41,11 +69,7 @@ public class TargetSpawner : MonoBehaviour
         int chance = Random.Range(0, 100);
 
         if (chance < _spawnChance)
-        {
-            Vector3 spawnPoint = GetRandomPoint();
-
             Services.Instance.PrefabPool.Get(_targetPrefab, spawnPoint, transform);
-        }
     }
 
     private Vector3 GetRandomPoint()

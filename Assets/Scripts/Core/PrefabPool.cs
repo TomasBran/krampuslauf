@@ -1,15 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-
 // Gestiona diferentes pools en los que guardar objetos que no se están usando pero van a usarse en el futuro.
 public class PrefabPool : MonoBehaviour
 {
     // Para cada prefab hay una pila en la que se guardan sus copias. Estas están "apagadas" esperando a ser utilizadas de nuevo
-    private Dictionary<GameObject, Stack<GameObject>> _free = new Dictionary<GameObject, Stack<GameObject>>();
+    private Dictionary<GameObject, Stack<GameObject>> _free =
+        new Dictionary<GameObject, Stack<GameObject>>();
 
     // Para cada copia hay un prefab desd eel que fue creada. Es necesario para saber a que pool debe volver la copia
-    private Dictionary<GameObject, GameObject> _prefabOff = new Dictionary<GameObject, GameObject>();
+    private Dictionary<GameObject, GameObject> _prefabOff =
+        new Dictionary<GameObject, GameObject>();
 
     /// <summary>
     /// Da una copia del prefab indicado colocada en la posicion y transform, tambien indicados mediante parametros, y la "enciende".
@@ -22,7 +23,7 @@ public class PrefabPool : MonoBehaviour
     public GameObject Get(GameObject prefab, Vector3 position, Transform parent)
     {
         // TryGetValue busca la clave indicada en el primer parametro y, si existe, devuelve su valor en la variable out
-        if(_free.TryGetValue(prefab, out Stack<GameObject> stack) && stack.Count > 0)
+        if (_free.TryGetValue(prefab, out Stack<GameObject> stack) && stack.Count > 0)
         {
             // Pop saca el primer elemento de la pila
             GameObject instance = stack.Pop();
@@ -35,7 +36,7 @@ public class PrefabPool : MonoBehaviour
         }
 
         // Si no hay ninguna copia libre, se crea una y se apunta de que prefab es
-        GameObject created = Instantiate(prefab, position, Quaternion.identity, parent);
+        GameObject created = Instantiate(prefab, position, prefab.transform.rotation, parent);
         _prefabOff.Add(created, prefab);
         return created;
     }

@@ -65,7 +65,7 @@ GameObject:
   - component: {fileID: 8032304162642177653}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -167,8 +167,8 @@ MonoBehaviour:
   _lateralDistance: 5
   _laneChangeDuration: 0.5
   _pathAmmount: 3
-  _initialSpeed: 0
-  _maxSpeed: 0
+  _initialSpeed: 8
+  _maxSpeed: 12
   _maxSpeedDistance: 1000
 --- !u!114 &5469119469888070626
 MonoBehaviour:
@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f9b62f2749e7894dbfd340f92ad730f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  _maxLives: 0
+  _maxLives: 3
 --- !u!114 &8032304162642177653
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,7 +199,7 @@ MonoBehaviour:
   _bloodlust: {fileID: 6066953341192102850}
   _handAnimator: {fileID: 1865413671521322856}
   _inputs: {fileID: 1697072872873946477}
-  _range: 20
+  _range: 30
   _hitLayers:
     serializedVersion: 2
     m_Bits: 8
@@ -421,7 +421,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
   _inputs: {fileID: 1697072872873946477}
   _player: {fileID: 6929504852341491468}
-  _sensitivity: 5
+  _sensitivity: 18
   _upAngleLimit: 40
   _downAngleLimit: 45
   _horizontalAngleLimit: 60

@@ -3,12 +3,13 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerInputs : MonoBehaviour
-{   
+{
     public event Action<int> OnPositionSwitch;
     public event Action OnShoot;
 
     private GameInputs _inputs;
-    public Vector2 LookInput {get; private set;}
+    public Vector2 LookInput { get; private set; }
+
     void Awake()
     {
         _inputs = new GameInputs();
@@ -50,6 +51,4 @@ public class PlayerInputs : MonoBehaviour
     {
         OnShoot?.Invoke();
     }
-    
-
 }

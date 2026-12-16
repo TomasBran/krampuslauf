@@ -2595,29 +2595,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1320540295609965379, guid: b11ca3e9f47efd24b88b7b185f39f13a, type: 3}
-      propertyPath: _maxSpeed
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 1320540295609965379, guid: b11ca3e9f47efd24b88b7b185f39f13a, type: 3}
-      propertyPath: _initialSpeed
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1320540295609965379, guid: b11ca3e9f47efd24b88b7b185f39f13a, type: 3}
-      propertyPath: _lateralDistance
-      value: 7.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1542042516256806527, guid: b11ca3e9f47efd24b88b7b185f39f13a, type: 3}
-      propertyPath: _sensitivity
-      value: 18
-      objectReference: {fileID: 0}
     - target: {fileID: 4101305934168977613, guid: b11ca3e9f47efd24b88b7b185f39f13a, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 5469119469888070626, guid: b11ca3e9f47efd24b88b7b185f39f13a, type: 3}
-      propertyPath: _maxLives
-      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6066953341192102850, guid: b11ca3e9f47efd24b88b7b185f39f13a, type: 3}
       propertyPath: _ui
@@ -2663,10 +2643,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8032304162642177653, guid: b11ca3e9f47efd24b88b7b185f39f13a, type: 3}
-      propertyPath: _range
-      value: 60
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2688,8 +2664,6 @@ GameObject:
   - component: {fileID: 617921978}
   - component: {fileID: 617921976}
   - component: {fileID: 617921977}
-  - component: {fileID: 617921979}
-  - component: {fileID: 617921980}
   m_Layer: 0
   m_Name: System
   m_TagString: Untagged
@@ -2736,48 +2710,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &617921979
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 617921975}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 838c5a3963a153e46934766b0302c984, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SectionSpawner
-  _player: {fileID: 598956820}
-  _sectionPrefab: {fileID: 1900139598419364515, guid: 1dc3654237172a54ba1bb50bbbfa7bee, type: 3}
-  _firstSection: {fileID: 1900139598419364515, guid: 1dc3654237172a54ba1bb50bbbfa7bee, type: 3}
-  _prefabPool: {fileID: 617921977}
-  _obstacleSpawner: {fileID: 617921980}
-  _spawnAheadDistance: 100
-  _despawnBehindDistance: 30
---- !u!114 &617921980
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 617921975}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 71901a5c9f3d7984f8548048bc5391ec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
-  _prefabPool: {fileID: 617921977}
-  _obstacles:
-  - {fileID: 2342651780324083525, guid: 9b190c39ab418fd4e89f9ec08635ba60, type: 3}
-  - {fileID: 2776611797414959884, guid: 358f5aa866f3f8a48b509d37ade071fe, type: 3}
-  - {fileID: 934455777389169470, guid: d26518724ab084343be5e842f469bf66, type: 3}
-  - {fileID: 7896791720092003533, guid: f7d66a8691de83f418c4ccb194fd0fa6, type: 3}
-  _spawnPositions:
-  - 0.25
-  - 0.5
-  - 0.75
-  _maxObstacles: 2
 --- !u!1001 &1447202093
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2883,11 +2815,143 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7402b7c6821b3d7448798e479cdd147c, type: 3}
+--- !u!1 &2037939553
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2037939558}
+  - component: {fileID: 2037939557}
+  - component: {fileID: 2037939556}
+  - component: {fileID: 2037939555}
+  - component: {fileID: 2037939554}
+  m_Layer: 0
+  m_Name: Spawners
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2037939554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2037939553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6054af3d4676b0d47b3e8c0c6377020e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingSpawner
+  _player: {fileID: 598956820}
+  _prefabPool: {fileID: 617921977}
+  _distanceFromCenter: 35
+  _buildingPrefabs:
+  - {fileID: 2282702297327890265, guid: 4fe5ee23e7c19414a9e235b463cf41e4, type: 3}
+  - {fileID: 5571054998195060862, guid: 67997c1fb50f86144befd09889c955c9, type: 3}
+  - {fileID: 1497757553699689862, guid: ce17a998eeb65704385907d250fa853d, type: 3}
+  - {fileID: 2243537265975393758, guid: c46759bb853e3ea4d9a1bf7d0cbbc134, type: 3}
+  - {fileID: 7255223481337086392, guid: ae5579cfeda1070428c95a30936f367d, type: 3}
+  - {fileID: 4195262521290408799, guid: 4c5acc696895d854aa33f7c507b000ee, type: 3}
+  - {fileID: 744573608812006214, guid: 3366118697ddf1440a7331ff849360ea, type: 3}
+  _buildingSpacing: 2
+  _side: 1
+  _spawnAheadDistance: 100
+  _despawnBehindDistance: 30
+--- !u!114 &2037939555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2037939553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6054af3d4676b0d47b3e8c0c6377020e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingSpawner
+  _player: {fileID: 598956820}
+  _prefabPool: {fileID: 617921977}
+  _distanceFromCenter: 35
+  _buildingPrefabs:
+  - {fileID: 2282702297327890265, guid: 4fe5ee23e7c19414a9e235b463cf41e4, type: 3}
+  - {fileID: 5571054998195060862, guid: 67997c1fb50f86144befd09889c955c9, type: 3}
+  - {fileID: 1497757553699689862, guid: ce17a998eeb65704385907d250fa853d, type: 3}
+  - {fileID: 2243537265975393758, guid: c46759bb853e3ea4d9a1bf7d0cbbc134, type: 3}
+  - {fileID: 7255223481337086392, guid: ae5579cfeda1070428c95a30936f367d, type: 3}
+  - {fileID: 4195262521290408799, guid: 4c5acc696895d854aa33f7c507b000ee, type: 3}
+  - {fileID: 744573608812006214, guid: 3366118697ddf1440a7331ff849360ea, type: 3}
+  _buildingSpacing: 2
+  _side: 0
+  _spawnAheadDistance: 100
+  _despawnBehindDistance: 30
+--- !u!114 &2037939556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2037939553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71901a5c9f3d7984f8548048bc5391ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
+  _prefabPool: {fileID: 617921977}
+  _obstacles:
+  - {fileID: 2342651780324083525, guid: 9b190c39ab418fd4e89f9ec08635ba60, type: 3}
+  - {fileID: 2776611797414959884, guid: 358f5aa866f3f8a48b509d37ade071fe, type: 3}
+  - {fileID: 934455777389169470, guid: d26518724ab084343be5e842f469bf66, type: 3}
+  - {fileID: 7896791720092003533, guid: f7d66a8691de83f418c4ccb194fd0fa6, type: 3}
+  _spawnPositions:
+  - 0.25
+  - 0.5
+  - 0.75
+  _maxObstacles: 2
+--- !u!114 &2037939557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2037939553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 838c5a3963a153e46934766b0302c984, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SectionSpawner
+  _player: {fileID: 598956820}
+  _sectionPrefab: {fileID: 3842974519908372406, guid: f56caae4b8e3ee548bd555e69c3c6db7, type: 3}
+  _firstSection: {fileID: 3842974519908372406, guid: f56caae4b8e3ee548bd555e69c3c6db7, type: 3}
+  _prefabPool: {fileID: 617921977}
+  _obstacleSpawner: {fileID: 2037939556}
+  _spawnAheadDistance: 100
+  _despawnBehindDistance: 30
+--- !u!4 &2037939558
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2037939553}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -15.3028, y: -0.94592, z: 238.14839}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 617921978}
+  - {fileID: 2037939558}
   - {fileID: 410087041}
   - {fileID: 14231364}
   - {fileID: 598956819}

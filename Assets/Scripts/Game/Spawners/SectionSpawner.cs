@@ -52,6 +52,8 @@ public class SectionSpawner : MonoBehaviour
     {
         GameObject section = _prefabPool.Get(prefabSection, spawnPosition, transform);
 
+        section.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+
         Transform floor = section.transform.Find("Street");
         _sectionLength = floor.GetComponent<Renderer>().bounds.size.z;
 
