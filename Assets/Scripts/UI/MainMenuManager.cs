@@ -5,10 +5,10 @@ public class MainMenuManager : MonoBehaviour
 {
     [Header("UI")]
     [SerializeField]
-    private VerticalLayoutGroup _buttons;
+    private GameObject _buttons;
 
     [SerializeField]
-    private VerticalLayoutGroup _settings;
+    private GameObject _settings;
 
     void Awake()
     {

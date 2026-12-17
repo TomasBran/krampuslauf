@@ -17,13 +17,13 @@ public class UISlider : MonoBehaviour
     [SerializeField]
     private Slider _slider;
 
-    private void Start()
+    void OnEnable()
     {
         InitializeSlider();
         _slider.onValueChanged.AddListener(OnSliderChanged);
     }
 
-    private void OnDestroy()
+    void OnDisable()
     {
         _slider.onValueChanged.RemoveListener(OnSliderChanged);
     }
@@ -45,11 +45,7 @@ public class UISlider : MonoBehaviour
                 break;
 
             case SliderType.Sensitivity:
-                _slider.value = Mathf.InverseLerp(
-                    0.2f,
-                    15f,
-                    Services.Instance.Settings.Sensitivity
-                );
+                _slider.value = Services.Instance.Settings.SensitivityValue;
                 break;
         }
     }

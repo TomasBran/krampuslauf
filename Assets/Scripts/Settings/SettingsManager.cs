@@ -9,9 +9,9 @@ public class SettingsManager : MonoBehaviour
     [SerializeField]
     private float _minSens = 0.2f;
 
-    [SerializeField]
-    private float _sensitivity = 1;
     public float Sensitivity { get; private set; }
+    public float SensitivityValue => Mathf.InverseLerp( _minSens, _maxSens, Services.Instance.Settings.Sensitivity );
+
     public const string SensitivityPref = "Sens";
 
     void Awake()
@@ -21,7 +21,7 @@ public class SettingsManager : MonoBehaviour
 
     public void SetSensitivity(float value)
     {
-        Sensitivity = Mathf.Clamp(value, _minSens, _maxSens);
+        Sensitivity = Mathf.Lerp(_minSens, _maxSens, value);
         PlayerPrefs.SetFloat(SensitivityPref, Sensitivity);
         PlayerPrefs.Save();
     }
