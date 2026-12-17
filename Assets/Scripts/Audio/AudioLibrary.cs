@@ -1,0 +1,59 @@
+using UnityEngine;
+
+[RequireComponent(typeof(AudioManager))]
+public class AudioLibrary : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField]
+    private AudioManager _audioManager;
+
+    [Header("Audio Clips")]
+    [SerializeField]
+    private AudioClip _mouseClickSound;
+
+    [SerializeField]
+    private AudioClip _shootSound;
+
+    [SerializeField]
+    private AudioClip _music;
+
+    [SerializeField]
+    private AudioClip _crowdNoise;
+
+    public void PlayMouseClickSound()
+    {
+        if (!_mouseClickSound)
+            return;
+        _audioManager.PlaySfx(_mouseClickSound);
+    }
+
+    public void PlayShootSound()
+    {
+        if (!_shootSound)
+            return;
+        _audioManager.PlaySfx(_shootSound);
+    }
+
+    public void PlayMusic()
+    {
+        if (!_music)
+            return;
+        _audioManager.PlayMusic(_music);
+    }
+
+    public void PlayCrowdNoise()
+    {
+        if (!_crowdNoise)
+            return;
+
+        _audioManager.PlayAmbience(_crowdNoise);
+    }
+
+    public void StopCrowdNoise()
+    {
+        if (!_crowdNoise)
+            return;
+
+        _audioManager.StopAmbience();
+    }
+}

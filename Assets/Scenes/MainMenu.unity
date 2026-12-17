@@ -351,6 +351,7 @@ GameObject:
   - component: {fileID: 901756858}
   - component: {fileID: 901756857}
   - component: {fileID: 901756856}
+  - component: {fileID: 901756860}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -485,6 +486,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 901756854}
   m_CullTransparentMesh: 1
+--- !u!114 &901756860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901756854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9c232cabd06a8449f624cd61a852c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &1104060881
 GameObject:
   m_ObjectHideFlags: 0
@@ -794,6 +807,7 @@ GameObject:
   - component: {fileID: 1770103307}
   - component: {fileID: 1770103306}
   - component: {fileID: 1770103309}
+  - component: {fileID: 1770103310}
   m_Layer: 5
   m_Name: StartButton
   m_TagString: Untagged
@@ -928,6 +942,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
   m_AspectMode: 2
   m_AspectRatio: 3.4
+--- !u!114 &1770103310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770103304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9c232cabd06a8449f624cd61a852c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1001 &1931924802
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1343,6 +1369,7 @@ GameObject:
   - component: {fileID: 2017941918}
   - component: {fileID: 2017941917}
   - component: {fileID: 2017941916}
+  - component: {fileID: 2017941920}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -1477,6 +1504,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2017941914}
   m_CullTransparentMesh: 1
+--- !u!114 &2017941920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017941914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9c232cabd06a8449f624cd61a852c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &2109575200
 GameObject:
   m_ObjectHideFlags: 0
@@ -1536,6 +1575,7 @@ GameObject:
   - component: {fileID: 2142912490}
   - component: {fileID: 2142912489}
   - component: {fileID: 2142912488}
+  - component: {fileID: 2142912492}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -1670,6 +1710,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2142912486}
   m_CullTransparentMesh: 1
+--- !u!114 &2142912492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142912486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9c232cabd06a8449f624cd61a852c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

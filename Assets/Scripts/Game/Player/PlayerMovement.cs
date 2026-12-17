@@ -41,6 +41,10 @@ public class PlayerMovement : MonoBehaviour
     private bool _canMove;
     private bool _isChangingLane;
 
+    private float _traveledDistance;
+
+    public float TraveledDistance => _traveledDistance;
+
     void OnDrawGizmosSelected()
     {
         if (!Application.isPlaying)
@@ -134,6 +138,8 @@ public class PlayerMovement : MonoBehaviour
         );
 
         _currentSpeed = Mathf.Lerp(_initialSpeed, _maxSpeed, t);
+
+        _traveledDistance += _currentSpeed * Time.fixedDeltaTime / 4;
 
         _rb.linearVelocity = Vector3.forward * _currentSpeed;
     }

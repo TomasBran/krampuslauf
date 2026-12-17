@@ -1,12 +1,19 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Camera), typeof(AudioListener))]
 public class MainSceneCamera : MonoBehaviour
 {
     [SerializeField]
     private SceneManager _sceneManager;
 
-    [SerializeField]
     private Camera _camera;
+    private AudioListener _audioListener;
+
+    void Awake()
+    {
+        _camera = GetComponent<Camera>();
+        _audioListener = GetComponent<AudioListener>();
+    }
 
     private void OnEnable()
     {
@@ -21,6 +28,8 @@ public class MainSceneCamera : MonoBehaviour
 
     private void HandleSceneChanged(Scene scene)
     {
-        _camera.enabled = scene == Scene.MainMenu;
+        bool isMainMenu = scene == Scene.MainMenu;
+        _camera.enabled = isMainMenu;
+        _audioListener.enabled = isMainMenu;
     }
 }

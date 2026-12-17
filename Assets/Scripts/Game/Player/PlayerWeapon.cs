@@ -4,17 +4,25 @@ using UnityEngine;
 public class PlayerWeapon : MonoBehaviour
 {
     public event Action<bool> OnTargetDetected;
-    
+
     [Header("References")]
-    [SerializeField] private Transform _camera;
+    [SerializeField]
+    private Transform _camera;
 
-    [SerializeField] private Bloodlust _bloodlust;
+    [SerializeField]
+    private Bloodlust _bloodlust;
 
-    [SerializeField] private Animator _handAnimator;
+    [SerializeField]
+    private Animator _handAnimator;
 
-    [SerializeField] private PlayerInputs _inputs;
-    [SerializeField] private MuzzleChargeOrbController _orbEffect;
-    [SerializeField] private Transform _shootingPoint;
+    [SerializeField]
+    private PlayerInputs _inputs;
+
+    [SerializeField]
+    private MuzzleChargeOrbController _orbEffect;
+
+    [SerializeField]
+    private Transform _shootingPoint;
 
     [Header("Weapon Settings")]
     [SerializeField]
@@ -27,12 +35,15 @@ public class PlayerWeapon : MonoBehaviour
     private float _cooldown;
 
     [Header("Visual Effects")]
-    [SerializeField] private GameObject _bulletPrefab;
-    [SerializeField] private GameObject _hitPrefab;
+    [SerializeField]
+    private GameObject _bulletPrefab;
+
+    [SerializeField]
+    private GameObject _hitPrefab;
 
     private Vector3 RayDir => _camera.forward;
     private float _shootCooldown = 0;
-    public bool IsHittingTarget {get; private set;}
+    public bool IsHittingTarget { get; private set; }
 
     void OnEnable()
     {
@@ -50,9 +61,15 @@ public class PlayerWeapon : MonoBehaviour
     private void CheckTarget()
     {
         bool current = IsHittingTarget;
-        IsHittingTarget = Physics.Raycast(_camera.transform.position, RayDir, out RaycastHit hit, _range, _hitLayers );
+        IsHittingTarget = Physics.Raycast(
+            _camera.transform.position,
+            RayDir,
+            out RaycastHit hit,
+            _range,
+            _hitLayers
+        );
 
-        if(current != IsHittingTarget)
+        if (current != IsHittingTarget)
         {
             OnTargetDetected?.Invoke(IsHittingTarget);
         }
@@ -60,12 +77,14 @@ public class PlayerWeapon : MonoBehaviour
 
     private void Shoot()
     {
-        if (_shootCooldown > 0)
+        if (_shootCooldown > 0 || Services.Instance.GameManager.State != GameState.Playing)
             return;
 
         _shootCooldown = _cooldown;
 
         _handAnimator.SetTrigger("Shoot");
+
+        Services.Instance.AudioLibrary.PlayShootSound();
 
         Color debugColor = Color.red;
 
@@ -81,18 +100,23 @@ public class PlayerWeapon : MonoBehaviour
         {
             if (hit.collider.TryGetComponent(out IDamageable damageable))
             {
+                if (hit.collider.TryGetComponent(out TargetController target) && !target.HasBeenHit)
+                {
+                    _bloodlust.TargetHit();
+                }
+
                 damageable.TakeDamage();
-                _bloodlust.TargetHit();
+
                 SpawnBullet(hit.point);
                 SpawnHit(hit.point);
-                
+
                 debugColor = Color.green;
             }
             else
             {
                 debugColor = Color.yellow;
             }
-        } 
+        }
         else
         {
             Vector3 target = _camera.transform.position + RayDir * _range;
@@ -111,9 +135,13 @@ public class PlayerWeapon : MonoBehaviour
 
     private void SpawnBullet(Vector3 target)
     {
-        GameObject bullet = Services.Instance.PrefabPool.Get(_bulletPrefab, _shootingPoint.position, null);
+        GameObject bullet = Services.Instance.PrefabPool.Get(
+            _bulletPrefab,
+            _shootingPoint.position,
+            null
+        );
 
-        if(bullet.TryGetComponent(out BulletTrace trace))
+        if (bullet.TryGetComponent(out BulletTrace trace))
         {
             trace.Initialize(target);
         }

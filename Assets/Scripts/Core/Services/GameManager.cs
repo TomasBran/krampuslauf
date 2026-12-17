@@ -8,6 +8,9 @@ public class GameManager : MonoBehaviour
     private SceneManager _sceneManager;
 
     [SerializeField]
+    private AudioLibrary _audioLibrary;
+
+    [SerializeField]
     private PrefabPool _prefabPool;
 
     public event Action<GameState> StateChanged;
@@ -19,6 +22,7 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         State = GameState.MainMenu;
+        _audioLibrary.PlayMusic();
         UpdateCursor();
     }
 
@@ -38,11 +42,11 @@ public class GameManager : MonoBehaviour
         switch (State)
         {
             case GameState.Paused:
-                SetState(GameState.Playing);
+                ResumeGame();
                 break;
 
             case GameState.Playing:
-                SetState(GameState.Paused);
+                PauseGame();
                 break;
 
             case GameState.GameOver:
@@ -51,9 +55,22 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void PauseGame()
+    {
+        SetState(GameState.Paused);
+        _audioLibrary.StopCrowdNoise();
+    }
+
+    public void ResumeGame()
+    {
+        SetState(GameState.Playing);
+        _audioLibrary.PlayCrowdNoise();
+    }
+
     public void LoseGame()
     {
         SetState(GameState.GameOver);
+        _audioLibrary.StopCrowdNoise();
     }
 
     private void UpdateCursor()
@@ -69,18 +86,21 @@ public class GameManager : MonoBehaviour
         SetState(GameState.MainMenu);
         _prefabPool.Clear();
         _sceneManager.SetScene(Scene.MainMenu);
+        _audioLibrary.StopCrowdNoise();
     }
 
     public void StartGame()
     {
         SetState(GameState.Playing);
         _sceneManager.SetScene(Scene.Game);
+        _audioLibrary.PlayCrowdNoise();
     }
 
     public void RestartGame()
     {
         SetState(GameState.Playing);
         _sceneManager.RestartScene();
+        _audioLibrary.PlayCrowdNoise();
     }
 
     public void RegisterInput(PlayerInputs input)

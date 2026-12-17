@@ -47,6 +47,7 @@ public class TargetController : MonoBehaviour, IDamageable
     private Vector3 _originPos;
     private float _targetTopY;
     private bool _hasBeenHit = false;
+    public bool HasBeenHit => _hasBeenHit;
 
     void OnEnable()
     {

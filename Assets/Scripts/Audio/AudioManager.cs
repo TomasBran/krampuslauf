@@ -11,13 +11,24 @@ public class AudioManager : MonoBehaviour
     private const int DefaultVolume = 8;
 
     [Header("References")]
-    [SerializeField] private AudioMixer _mixer;
-    [SerializeField] private AudioSource _sfx;
-    [SerializeField] private AudioSource _musicA;
-    [SerializeField] private AudioSource _musicB;
+    [SerializeField]
+    private AudioMixer _mixer;
+
+    [SerializeField]
+    private AudioSource _sfx;
+
+    [SerializeField]
+    private AudioSource _musicA;
+
+    [SerializeField]
+    private AudioSource _musicB;
+
+    [SerializeField]
+    private AudioSource _ambience;
 
     [Header("Config")]
-    [SerializeField] private float _fadeTime = 1;
+    [SerializeField]
+    private float _fadeTime = 1;
 
     // [Header("Sliders")]
     // [SerializeField] private Slider _globalSlider;
@@ -26,13 +37,13 @@ public class AudioManager : MonoBehaviour
     private AudioSource _currentMusic;
     private Coroutine _fadeRoutine;
 
-    public int MusicVolume {get; private set;}
-    public int SFXVolume {get; private set;}
-    public int GlobalVolume {get; private set;}
+    public int MusicVolume { get; private set; }
+    public int SFXVolume { get; private set; }
+    public int GlobalVolume { get; private set; }
 
-    private void Awake() 
+    private void Awake()
     {
-        _currentMusic = _musicA;    
+        _currentMusic = _musicA;
 
         MusicVolume = PlayerPrefs.GetInt(MusicVolumeName, DefaultVolume);
         SFXVolume = PlayerPrefs.GetInt(SFXVolumeName, DefaultVolume);
@@ -45,11 +56,12 @@ public class AudioManager : MonoBehaviour
 
     public void PlayMusic(AudioClip clip)
     {
-        if (_currentMusic.clip == clip) return;
+        if (_currentMusic.clip == clip)
+            return;
 
         AudioSource previous = _currentMusic;
-        _currentMusic = previous == _musicA? _musicB : _musicA;
-
+        _currentMusic = previous == _musicA ? _musicB : _musicA;
+        _currentMusic.loop = true;
         _currentMusic.clip = clip;
         _currentMusic.volume = 0f;
         _currentMusic.Play();
@@ -107,7 +119,19 @@ public class AudioManager : MonoBehaviour
 
     private void ApplyVolume(string parameter, int volume)
     {
-        float decibels = volume > 0? Mathf.Log10(volume / 10f) * 20 : -80f;
+        float decibels = volume > 0 ? Mathf.Log10(volume / 10f) * 20 : -80f;
         _mixer.SetFloat(parameter, decibels);
+    }
+
+    public void PlayAmbience(AudioClip clip)
+    {
+        _ambience.clip = clip;
+        _ambience.loop = true;
+        _ambience.Play();
+    }
+
+    public void StopAmbience()
+    {
+        _ambience.Stop();
     }
 }

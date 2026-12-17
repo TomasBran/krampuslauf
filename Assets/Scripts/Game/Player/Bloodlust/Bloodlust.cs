@@ -21,6 +21,8 @@ public class Bloodlust : MonoBehaviour
     private bool _isEnabled;
     public float ClampedValue => _currentValue / _maxValue;
 
+    public float TargetHitAmount { get; private set; } = 0;
+
     public bool IsDepleted => _currentValue <= 0;
 
     void Awake()
@@ -38,6 +40,7 @@ public class Bloodlust : MonoBehaviour
     public void TargetHit()
     {
         Restore(_hitRestore);
+        TargetHitAmount++;
     }
 
     public void Restart(bool autoEnable)
