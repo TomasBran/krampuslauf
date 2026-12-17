@@ -107,10 +107,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 5543
+        width: 1385
         height: 3118
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -123,11 +123,77 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: AdultsSpritesheet2_1
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 0
+        width: 1385
+        height: 3118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c66319fa92172b146ad4147544f72a85
+      internalID: -206142001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AdultsSpritesheet2_2
+      rect:
+        serializedVersion: 2
+        x: 2770
+        y: 0
+        width: 1385
+        height: 3118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad31e598d0d386f4eabefd90efc92dca
+      internalID: 321488103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AdultsSpritesheet2_3
+      rect:
+        serializedVersion: 2
+        x: 4155
+        y: 0
+        width: 1385
+        height: 3118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c24e73a37d28974a98454de7a608df7
+      internalID: -388963610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: d06958805a6d6674d9ce6671455a0637
     internalID: 0
     vertices: []
     indices: 
@@ -135,9 +201,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":1385.0,"y":3118.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       AdultsSpritesheet2_0: 956157656365860779
+      AdultsSpritesheet2_1: -206142001
+      AdultsSpritesheet2_2: 321488103
+      AdultsSpritesheet2_3: -388963610
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
