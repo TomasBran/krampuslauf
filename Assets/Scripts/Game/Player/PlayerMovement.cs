@@ -121,6 +121,7 @@ public class PlayerMovement : MonoBehaviour
 
         _positionIndex = targetIndex;
         // StartCoroutine(MoveToPosition(_positions[targetIndex]));
+        Services.Instance.AudioLibrary.PlayDashSound();
         _isChangingLane = true;
         _rb.DOMoveX(_positions[targetIndex], _laneChangeDuration)
             .OnComplete(() => _isChangingLane = false);

@@ -796,10 +796,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioLibrary
   _audioManager: {fileID: 1846747742}
-  _mouseClickSound: {fileID: 8300000, guid: 15b9c9ecb97ef3e49baf1e6d92e0167b, type: 3}
+  _mouseClickSound: {fileID: 8300000, guid: 8244432c9c795a74fbb619afceac3c84, type: 3}
   _shootSound: {fileID: 8300000, guid: 995119c5cb3cb614bb28cb038334cd8f, type: 3}
   _music: {fileID: 8300000, guid: 5303d96682123584e8ce4d8506f01966, type: 3}
   _crowdNoise: {fileID: 8300000, guid: 8994b9ade25f9af4f8e545baa6ab43be, type: 3}
+  _dashSound: {fileID: 8300000, guid: cb91854557dc9fc44b88907b2e1ebfd9, type: 3}
+  _hitSound: {fileID: 8300000, guid: 1a43a080541a53449967f6b965588050, type: 3}
 --- !u!1 &1852400778
 GameObject:
   m_ObjectHideFlags: 0

@@ -20,6 +20,12 @@ public class AudioLibrary : MonoBehaviour
     [SerializeField]
     private AudioClip _crowdNoise;
 
+    [SerializeField]
+    private AudioClip _dashSound;
+
+    [SerializeField]
+    private AudioClip _hitSound;
+
     public void PlayMouseClickSound()
     {
         if (!_mouseClickSound)
@@ -55,5 +61,15 @@ public class AudioLibrary : MonoBehaviour
             return;
 
         _audioManager.StopAmbience();
+    }
+
+    public void PlayDashSound()
+    {
+        _audioManager.PlaySfx(_dashSound);
+    }
+
+    public void PlayHitSound()
+    {
+        _audioManager.PlaySfx(_hitSound);
     }
 }
