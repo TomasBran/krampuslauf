@@ -91,8 +91,10 @@ public class AudioManager : MonoBehaviour
         from.Stop();
     }
 
-    public void PlaySfx(AudioClip clip)
+    public void PlaySfx(AudioClip clip, bool randomPitch = false)
     {
+        float pitch = Random.Range(0.8f, 1.2f);
+        _sfx.pitch = randomPitch ? pitch : 1f;
         _sfx.PlayOneShot(clip);
     }
 

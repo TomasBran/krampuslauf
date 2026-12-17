@@ -373,6 +373,10 @@ PrefabInstance:
       propertyPath: _spawnHeight
       value: 3.5
       objectReference: {fileID: 0}
+    - target: {fileID: 1740503043996980117, guid: 5fd96db003ac3dc4db9cc83faeacb28e, type: 3}
+      propertyPath: _spawnDistance
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 2136427655103650816, guid: 5fd96db003ac3dc4db9cc83faeacb28e, type: 3}
       propertyPath: m_Name
       value: TargetSpawner (1)
@@ -721,6 +725,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 224a0beef1549c944a6ee1c1d33cbbb0, type: 2}
     - target: {fileID: 919132149155446097, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
       propertyPath: m_Name
       value: Valla_Metal
@@ -893,6 +901,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 224a0beef1549c944a6ee1c1d33cbbb0, type: 2}
     - target: {fileID: 919132149155446097, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
       propertyPath: m_Name
       value: Valla_Metal (1)
@@ -955,6 +967,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 224a0beef1549c944a6ee1c1d33cbbb0, type: 2}
     - target: {fileID: 919132149155446097, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
       propertyPath: m_Name
       value: Valla_Metal (2)
@@ -968,6 +984,88 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
   m_PrefabInstance: {fileID: 3401086693913835798}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3749432729069545563
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4476345326645826828}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 60.000004
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 60.000004
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 60.000004
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.74699414
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.20000117
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.023
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e259616c87dc6f645be4acf461d49100, type: 2}
+    - target: {fileID: 919132149155446097, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_Name
+      value: Farola (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+--- !u!4 &3711546973788344240 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+  m_PrefabInstance: {fileID: 3749432729069545563}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4149386625891775207
 PrefabInstance:
@@ -1094,6 +1192,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 838b0d5151f17694fa79de1df27a1523, type: 3}
       insertIndex: -1
       addedObject: {fileID: 515367303935260316}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 838b0d5151f17694fa79de1df27a1523, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5584449280047471575}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 838b0d5151f17694fa79de1df27a1523, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3711546973788344240}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 838b0d5151f17694fa79de1df27a1523, type: 3}
 --- !u!4 &4476345326645826828 stripped
@@ -1150,8 +1254,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1740503043996980117, guid: 5fd96db003ac3dc4db9cc83faeacb28e, type: 3}
+      propertyPath: _spawnChance
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740503043996980117, guid: 5fd96db003ac3dc4db9cc83faeacb28e, type: 3}
       propertyPath: _spawnHeight
       value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740503043996980117, guid: 5fd96db003ac3dc4db9cc83faeacb28e, type: 3}
+      propertyPath: _spawnDistance
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 2136427655103650816, guid: 5fd96db003ac3dc4db9cc83faeacb28e, type: 3}
       propertyPath: m_Name
@@ -1166,6 +1278,88 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 301389551979392569, guid: 5fd96db003ac3dc4db9cc83faeacb28e, type: 3}
   m_PrefabInstance: {fileID: 4217197726458550046}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5401305195241487420
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4476345326645826828}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 60.000004
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 60.000004
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 60.000004
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.74699414
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.727
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e259616c87dc6f645be4acf461d49100, type: 2}
+    - target: {fileID: 919132149155446097, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+      propertyPath: m_Name
+      value: Farola
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+--- !u!4 &5584449280047471575 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c471534d218a5c341a357c4a6f6c5a39, type: 3}
+  m_PrefabInstance: {fileID: 5401305195241487420}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7144335498675872855
 PrefabInstance:
@@ -1277,6 +1471,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 224a0beef1549c944a6ee1c1d33cbbb0, type: 2}
     - target: {fileID: 919132149155446097, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
       propertyPath: m_Name
       value: Valla_Metal (2)
@@ -1339,6 +1537,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 224a0beef1549c944a6ee1c1d33cbbb0, type: 2}
     - target: {fileID: 919132149155446097, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
       propertyPath: m_Name
       value: Valla_Metal (1)
@@ -1515,6 +1717,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 224a0beef1549c944a6ee1c1d33cbbb0, type: 2}
     - target: {fileID: 919132149155446097, guid: 1725a23acad822544b7174b9033d95fd, type: 3}
       propertyPath: m_Name
       value: Valla_Metal
