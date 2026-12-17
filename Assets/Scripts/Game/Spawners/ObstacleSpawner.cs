@@ -3,10 +3,6 @@ using UnityEngine;
 
 public class ObstacleSpawner : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField]
-    private PrefabPool _prefabPool;
-
     [Header("Obstacles")]
     [SerializeField]
     private GameObject[] _obstacles;
@@ -58,10 +54,10 @@ public class ObstacleSpawner : MonoBehaviour
         Vector3 spawnPosition = section.transform.position;
         spawnPosition.x += offset;
 
-        _prefabPool.Get(prefab, spawnPosition, section.transform);
+        Services.Instance.PrefabPool.Get(prefab, spawnPosition, section.transform);
     }
 
-    private void ClearObstacles(GameObject section)
+    public void ClearObstacles(GameObject section)
     {
         List<GameObject> obstaclesToRelease = new();
 
@@ -77,7 +73,7 @@ public class ObstacleSpawner : MonoBehaviour
 
         foreach (GameObject obstacle in obstaclesToRelease)
         {
-            _prefabPool.Release(obstacle);
+            Services.Instance.PrefabPool.Release(obstacle);
         }
     }
 }

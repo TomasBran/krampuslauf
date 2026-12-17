@@ -15,6 +15,7 @@ public class PlayerInputs : MonoBehaviour
     {
         _inputs = new GameInputs();
         _inputs.Player.Enable();
+        Services.Instance.GameManager.RegisterInput(this);
     }
 
     void OnEnable()
@@ -37,6 +38,11 @@ public class PlayerInputs : MonoBehaviour
         _inputs.Player.Move.performed -= PositionSwitch;
         _inputs.Player.Attack.performed -= Shoot;
         _inputs.Player.Pause.performed -= Pause;
+    }
+
+    private void OnDestroy()
+    {
+        Services.Instance.GameManager.UnregisterInput(this);
     }
 
     private void Look(InputAction.CallbackContext context)

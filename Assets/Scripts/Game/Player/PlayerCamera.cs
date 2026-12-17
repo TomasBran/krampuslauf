@@ -2,10 +2,6 @@ using UnityEngine;
 
 public class PlayerCamera : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField]
-    private GameManager _gameManager;
-
     [Header("Inputs")]
     [SerializeField]
     private PlayerInputs _inputs;
@@ -37,7 +33,7 @@ public class PlayerCamera : MonoBehaviour
 
     void Update()
     {
-        if (_gameManager.State != GameState.Playing)
+        if (Services.Instance.GameManager.State != GameState.Playing)
             return;
 
         ApplyCameraRotationMouse();

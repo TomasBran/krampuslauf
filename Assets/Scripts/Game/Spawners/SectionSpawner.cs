@@ -14,9 +14,6 @@ public class SectionSpawner : MonoBehaviour
     private GameObject _firstSection;
 
     [SerializeField]
-    private PrefabPool _prefabPool;
-
-    [SerializeField]
     private ObstacleSpawner _obstacleSpawner;
 
     [SerializeField]
@@ -54,7 +51,11 @@ public class SectionSpawner : MonoBehaviour
 
     private GameObject SpawnSection(GameObject prefabSection, Vector3 spawnPosition)
     {
-        GameObject section = _prefabPool.Get(prefabSection, spawnPosition, transform);
+        GameObject section = Services.Instance.PrefabPool.Get(
+            prefabSection,
+            spawnPosition,
+            transform
+        );
 
         ApplyMaterials(section);
 
@@ -86,6 +87,7 @@ public class SectionSpawner : MonoBehaviour
     private void SpawnFirstSection()
     {
         SpawnSection(_firstSection, _firstSection.transform.position);
+        _nextSpawnZ = _firstSection.transform.position.z + _sectionLength;
     }
 
     private void SpawnSectionsAhead()
@@ -124,7 +126,22 @@ public class SectionSpawner : MonoBehaviour
             if (sectionEndZ < despawnZ)
             {
                 _activeSections.RemoveAt(i);
-                _prefabPool.Release(section);
+                Services.Instance.PrefabPool.Release(section);
+            }
+        }
+    }
+
+    public void ClearCurrentObstacles()
+    {
+        foreach (GameObject section in _activeSections)
+        {
+            float sectionStart = section.transform.position.z;
+            float sectionEnd = sectionStart + _sectionLength;
+
+            if (_player.position.z >= sectionStart && _player.position.z < sectionEnd)
+            {
+                _obstacleSpawner.ClearObstacles(section);
+                return;
             }
         }
     }

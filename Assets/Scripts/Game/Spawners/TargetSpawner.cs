@@ -49,6 +49,17 @@ public class TargetSpawner : MonoBehaviour
     {
         if (_hasSpawned)
             return;
+
+        if (_player == null)
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+            if (player == null)
+                return;
+
+            _player = player.transform;
+        }
+
         if (!_hasSpawnPoint)
         {
             _spawnPoint = GetRandomPoint();

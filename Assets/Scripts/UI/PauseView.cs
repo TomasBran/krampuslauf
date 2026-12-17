@@ -7,9 +7,6 @@ public class PauseView : MonoBehaviour
     [SerializeField]
     private GameObject _panel;
 
-    [SerializeField]
-    private GameManager _gameManager;
-
     [Header("Main menu settings")]
     [SerializeField]
     private bool _isMainMenu;
@@ -24,12 +21,12 @@ public class PauseView : MonoBehaviour
 
     private void OnEnable()
     {
-        _gameManager.StateChanged += OnStateChanged;
+        Services.Instance.GameManager.StateChanged += OnStateChanged;
     }
 
     private void OnDisable()
     {
-        _gameManager.StateChanged -= OnStateChanged;
+        Services.Instance.GameManager.StateChanged -= OnStateChanged;
     }
 
     private void OnStateChanged(GameState state)

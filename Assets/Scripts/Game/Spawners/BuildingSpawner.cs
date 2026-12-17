@@ -7,9 +7,6 @@ public class BuildingSpawner : MonoBehaviour
     [SerializeField]
     private Transform _player;
 
-    [SerializeField]
-    private PrefabPool _prefabPool;
-
     [Header("Configuration")]
     [SerializeField]
     private float _distanceFromCenter;
@@ -72,7 +69,7 @@ public class BuildingSpawner : MonoBehaviour
 
     private GameObject SpawnBuilding(GameObject prefabBuilding, Vector3 spawnPosition)
     {
-        GameObject building = _prefabPool.Get(prefabBuilding, spawnPosition, null);
+        GameObject building = Services.Instance.PrefabPool.Get(prefabBuilding, spawnPosition, null);
 
         building.transform.localScale = prefabBuilding.transform.localScale * 2f;
 
@@ -106,7 +103,7 @@ public class BuildingSpawner : MonoBehaviour
 
             if (GetBounds(building).max.z < despawnZ)
             {
-                _prefabPool.Release(building);
+                Services.Instance.PrefabPool.Release(building);
                 _activeBuildings.RemoveAt(i);
             }
         }

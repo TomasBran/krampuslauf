@@ -17,7 +17,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         Revive();
     }
 
-    private void Revive()
+    public void Revive()
     {
         _currentHealth = _maxLives;
         _isDead = false;
@@ -33,7 +33,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         if (_currentHealth <= 0)
         {
-            _isDead = true;
+            Die();
         }
+    }
+
+    private void Die()
+    {
+        _isDead = true;
+        Services.Instance.GameManager.LoseGame();
     }
 }

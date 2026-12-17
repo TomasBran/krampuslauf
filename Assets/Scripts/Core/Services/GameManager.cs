@@ -3,26 +3,35 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    [Header("System")]
+    [SerializeField]
+    private SceneManager _sceneManager;
+
     public event Action<GameState> StateChanged;
 
-    [SerializeField]
     private PlayerInputs _input;
 
     public GameState State { get; private set; }
 
     private void OnEnable()
     {
+        if (!_input)
+            return;
+
         _input.OnPause += OnPausePressed;
     }
 
     private void OnDisable()
     {
+        if (!_input)
+            return;
+
         _input.OnPause -= OnPausePressed;
     }
 
     private void Awake()
     {
-        State = GameState.Playing;
+        State = GameState.MainMenu;
         UpdateCursor();
     }
 
@@ -39,6 +48,8 @@ public class GameManager : MonoBehaviour
 
     public void OnPausePressed()
     {
+        Debug.Log("PAUSE PRESSED");
+
         switch (State)
         {
             case GameState.Paused:
@@ -55,6 +66,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void LoseGame()
+    {
+        SetState(GameState.GameOver);
+    }
+
     private void UpdateCursor()
     {
         bool isPlaying = State == GameState.Playing;
@@ -66,6 +82,29 @@ public class GameManager : MonoBehaviour
     public void GoToMainMenu()
     {
         SetState(GameState.MainMenu);
-        //Implementar escena de main menu
+        _sceneManager.SetScene(Scene.MainMenu);
+    }
+
+    public void StartGame()
+    {
+        SetState(GameState.Playing);
+        _sceneManager.SetScene(Scene.Game);
+    }
+
+    public void RestartGame()
+    {
+        SetState(GameState.Playing);
+        _sceneManager.RestartScene();
+    }
+
+    public void RegisterInput(PlayerInputs input)
+    {
+        _input = input;
+    }
+
+    public void UnregisterInput(PlayerInputs input)
+    {
+        if (_input == input)
+            _input = null;
     }
 }
