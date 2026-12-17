@@ -1,14 +1,13 @@
 using UnityEngine;
 
-[RequireComponent(typeof(PrefabPool))]
+[RequireComponent(typeof(PrefabPool), typeof(SettingsManager), typeof(AudioManager))]
 public class Services : MonoBehaviour
 {
     public static Services Instance { get; private set; }
 
     public PrefabPool PrefabPool { get; private set; }
-    public SettingsManager Settings {get; private set; }
-    public AudioManager Audio {get; private set; }
-
+    public SettingsManager Settings { get; private set; }
+    public AudioManager Audio { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
