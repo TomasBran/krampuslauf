@@ -644,6 +644,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f9b62f2749e7894dbfd340f92ad730f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  _bloodlust: {fileID: 0}
   _maxLives: 3
 --- !u!114 &8032304162642177653
 MonoBehaviour:
@@ -663,7 +664,7 @@ MonoBehaviour:
   _inputs: {fileID: 1697072872873946477}
   _orbEffect: {fileID: 7087450481980271298}
   _shootingPoint: {fileID: 5179665776268108420}
-  _range: 30
+  _range: 40
   _hitLayers:
     serializedVersion: 2
     m_Bits: 8
@@ -1766,10 +1767,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd5fdf6600970f54f84af957246e7dc6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
-  _gameManager: {fileID: 0}
   _inputs: {fileID: 1697072872873946477}
   _player: {fileID: 6929504852341491468}
-  _sensitivity: 18
   _upAngleLimit: 40
   _downAngleLimit: 45
   _horizontalAngleLimit: 80

@@ -26,6 +26,15 @@ public class AudioLibrary : MonoBehaviour
     [SerializeField]
     private AudioClip _hitSound;
 
+    [SerializeField]
+    private AudioClip _damageSound;
+
+    [SerializeField]
+    private AudioClip _damage2Sound;
+
+    [SerializeField]
+    private AudioClip _deathSound;
+
     public void PlayMouseClickSound()
     {
         if (!_mouseClickSound)
@@ -71,5 +80,16 @@ public class AudioLibrary : MonoBehaviour
     public void PlayHitSound()
     {
         _audioManager.PlaySfx(_hitSound);
+    }
+
+    public void PlayDamageSound()
+    {
+        _audioManager.PlaySfx(_damageSound, true);
+        _audioManager.PlaySfx(_damage2Sound, true);
+    }
+
+    public void PlayDeathSound()
+    {
+        _audioManager.PlaySfx(_deathSound);
     }
 }

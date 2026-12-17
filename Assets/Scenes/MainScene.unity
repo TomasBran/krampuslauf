@@ -712,7 +712,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SettingsManager
   _maxSens: 15
   _minSens: 0.2
-  _sensitivity: 15
 --- !u!114 &1846747744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -802,6 +801,9 @@ MonoBehaviour:
   _crowdNoise: {fileID: 8300000, guid: 8994b9ade25f9af4f8e545baa6ab43be, type: 3}
   _dashSound: {fileID: 8300000, guid: cb91854557dc9fc44b88907b2e1ebfd9, type: 3}
   _hitSound: {fileID: 8300000, guid: 1a43a080541a53449967f6b965588050, type: 3}
+  _damageSound: {fileID: 8300000, guid: b74dc7d73362a9546a449716e0b28356, type: 3}
+  _damage2Sound: {fileID: 8300000, guid: 9dfb2fe817046614c96acc229b5f7807, type: 3}
+  _deathSound: {fileID: 8300000, guid: ee12492034d860144919f8de760ed7fb, type: 3}
 --- !u!1 &1852400778
 GameObject:
   m_ObjectHideFlags: 0

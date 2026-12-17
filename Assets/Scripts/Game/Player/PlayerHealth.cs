@@ -44,11 +44,16 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         {
             Die();
         }
+        else
+        {
+            Services.Instance.AudioLibrary.PlayDamageSound();
+        }
     }
 
     private void Die()
     {
         _isDead = true;
+        Services.Instance.AudioLibrary.PlayDeathSound();
         Services.Instance.GameManager.LoseGame();
     }
 

@@ -39,7 +39,8 @@ public class PlayerMovement : MonoBehaviour
     private float _initialSpeedPosition;
     private float _currentSpeed;
     private bool _canMove;
-    private bool _isChangingLane;
+
+    private Tween _tween;
 
     private float _traveledDistance;
 
@@ -108,7 +109,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void SwitchPosition(int axis)
     {
-        if (!_canMove || _isChangingLane)
+        if (!_canMove)
             return;
 
         if (axis != -1 && axis != 1)
@@ -122,9 +123,10 @@ public class PlayerMovement : MonoBehaviour
         _positionIndex = targetIndex;
         // StartCoroutine(MoveToPosition(_positions[targetIndex]));
         Services.Instance.AudioLibrary.PlayDashSound();
-        _isChangingLane = true;
-        _rb.DOMoveX(_positions[targetIndex], _laneChangeDuration)
-            .OnComplete(() => _isChangingLane = false);
+
+        _tween?.Kill();
+
+        _tween = _rb.DOMoveX(_positions[targetIndex], _laneChangeDuration);
     }
 
     private void UpdateSpeed()
