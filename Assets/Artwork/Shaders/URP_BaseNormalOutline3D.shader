@@ -12,6 +12,9 @@ Shader "Custom/URP_BaseNormalAOOutline3D"
         _OcclusionMap ("Ambient Occlusion (G)", 2D) = "white" {}
         _OcclusionStrength ("AO Strength", Range(0, 1)) = 1.0
 
+        [Header(Grayscale)]
+        _Grayscale ("Grayscale Amount", Range(0, 1)) = 1.0
+
         [Header(Outline 3D)]
         _OutlineColor ("Outline Color", Color) = (0, 0, 0, 1)
         _OutlineThickness ("Outline Thickness", Range(0, 0.1)) = 0.02
@@ -62,9 +65,16 @@ Shader "Custom/URP_BaseNormalAOOutline3D"
                 half   _BumpScale;
                 float4 _OcclusionMap_ST;
                 half   _OcclusionStrength;
+                half   _Grayscale;
                 half4  _OutlineColor;
                 float  _OutlineThickness;
             CBUFFER_END
+
+            half3 ToGrayscale(half3 col)
+            {
+                half lum = dot(col, half3(0.2126h, 0.7152h, 0.0722h));
+                return lum.xxx;
+            }
 
             Varyings OutlineVert(Attributes input)
             {
@@ -79,7 +89,9 @@ Shader "Custom/URP_BaseNormalAOOutline3D"
 
             half4 OutlineFrag(Varyings input) : SV_Target
             {
-                return _OutlineColor;
+                half3 outlineGray = ToGrayscale(_OutlineColor.rgb);
+                half3 col = lerp(_OutlineColor.rgb, outlineGray, _Grayscale);
+                return half4(col, _OutlineColor.a);
             }
             ENDHLSL
         }
@@ -136,9 +148,16 @@ Shader "Custom/URP_BaseNormalAOOutline3D"
                 half   _BumpScale;
                 float4 _OcclusionMap_ST;
                 half   _OcclusionStrength;
+                half   _Grayscale;
                 half4  _OutlineColor;
                 float  _OutlineThickness;
             CBUFFER_END
+
+            half3 ToGrayscale(half3 col)
+            {
+                half lum = dot(col, half3(0.2126h, 0.7152h, 0.0722h));
+                return lum.xxx;
+            }
 
             Varyings LitVert(Attributes input)
             {
@@ -158,9 +177,10 @@ Shader "Custom/URP_BaseNormalAOOutline3D"
 
             half4 LitFrag(Varyings input) : SV_Target
             {
-                // 1. Base Color
+                // 1. Base Color + Escala de grises en el albedo/tinte
                 half4 albedoSample = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
-                half3 albedo = albedoSample.rgb * _BaseColor.rgb;
+                half3 baseCombined = albedoSample.rgb * _BaseColor.rgb;
+                half3 albedo = lerp(baseCombined, ToGrayscale(baseCombined), _Grayscale);
 
                 // 2. Normal Map en espacio tangente -> espacio mundo
                 half4 bumpSample = SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv);
@@ -184,6 +204,10 @@ Shader "Custom/URP_BaseNormalAOOutline3D"
                 half3 diffuse = albedo * mainLight.color * NdotL * lerp(1.0h, ao, 0.35h);
 
                 half3 finalColor = ambient + diffuse;
+
+                // Asegura que el resultado final iluminado tampoco conserve saturación si _Grayscale = 1
+                finalColor = lerp(finalColor, ToGrayscale(finalColor), _Grayscale);
+
                 return half4(finalColor, _BaseColor.a);
             }
             ENDHLSL
