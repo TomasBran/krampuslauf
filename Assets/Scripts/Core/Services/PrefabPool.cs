@@ -41,6 +41,33 @@ public class PrefabPool : MonoBehaviour
         return created;
     }
 
+    public GameObject Get(
+        GameObject prefab,
+        Vector3 position,
+        Transform parent,
+        Quaternion rotation
+    )
+    {
+        // TryGetValue busca la clave indicada en el primer parametro y, si existe, devuelve su valor en la variable out
+        if (_free.TryGetValue(prefab, out Stack<GameObject> stack) && stack.Count > 0)
+        {
+            // Pop saca el primer elemento de la pila
+            GameObject instance = stack.Pop();
+            instance.transform.SetParent(parent);
+            instance.transform.position = position;
+            instance.transform.rotation = rotation;
+
+            // Se activa una vez inicializada
+            instance.SetActive(true);
+            return instance;
+        }
+
+        // Si no hay ninguna copia libre, se crea una y se apunta de que prefab es
+        GameObject created = Instantiate(prefab, position, Quaternion.identity, parent);
+        _prefabOff.Add(created, prefab);
+        return created;
+    }
+
     /// <summary>
     /// Precalienta el objeto, es decir lo crea y lo agrega directamente a la pool de objetos desactivados para que se pueda recuperar futuramente con un Get
     /// </summary>
@@ -72,6 +99,26 @@ public class PrefabPool : MonoBehaviour
 
         // Cambiamos su padre al objeto del PrefabPool (el objeto que tiene este componente)
         instance.transform.SetParent(transform);
+
+        GameObject prefab = _prefabOff[instance];
+
+        // Si es la primera vez que se devuelve una copia de este prefab, se crea un nuevo stack con el prefab.
+        if (!_free.ContainsKey(prefab))
+        {
+            _free.Add(prefab, new Stack<GameObject>());
+        }
+
+        // Push pone el objeto en la pila
+        _free[prefab].Push(instance);
+    }
+
+    public void Release(GameObject instance, bool ignoreParent)
+    {
+        instance.SetActive(false);
+
+        // Cambiamos su padre al objeto del PrefabPool (el objeto que tiene este componente)
+        if (!ignoreParent)
+            instance.transform.SetParent(transform);
 
         GameObject prefab = _prefabOff[instance];
 
