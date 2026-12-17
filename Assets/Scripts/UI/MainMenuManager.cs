@@ -9,6 +9,17 @@ public class MainMenuManager : MonoBehaviour
 
     [SerializeField]
     private GameObject _settings;
+    [SerializeField] private CinematicManager _cinematic;
+
+    void OnEnable()
+    {
+        _cinematic.OnComplete += StartGame;
+    }
+
+    void OnDisable()
+    {
+        _cinematic.OnComplete -= StartGame;
+    }
 
     void Awake()
     {
@@ -17,7 +28,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void OnStartButtonPressed()
     {
-        Services.Instance.GameManager.StartGame();
+        _cinematic.PlayCinematic();
     }
 
     public void OnExitButtonPressed()
@@ -35,5 +46,10 @@ public class MainMenuManager : MonoBehaviour
     {
         _buttons.gameObject.SetActive(true);
         _settings.gameObject.SetActive(false);
+    }
+
+    public void StartGame()
+    {
+        Services.Instance.GameManager.StartGame();
     }
 }

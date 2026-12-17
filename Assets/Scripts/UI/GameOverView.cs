@@ -4,48 +4,93 @@ using UnityEngine;
 public class GameOverView : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField]
-    private CanvasGroup _panel;
+    [SerializeField] private CanvasGroup _panel;
+    [SerializeField] private CanvasGroup _blackFade;
 
     [Header("Animation")]
-    [SerializeField]
-    private float _fadeDuration = 0.5f;
+    [SerializeField] private float _fadeDuration = 0.5f;
 
-    private Tween _fadeTween;
+    private Sequence _fadeSequence;
 
     private void Awake()
     {
-        _panel.alpha = 0f;
-        _panel.interactable = false;
-        _panel.blocksRaycasts = false;
+        SetPanelInteractable(false);
+
+        if (_panel != null)
+            _panel.alpha = 0f;
+
+        if (_blackFade != null)
+        {
+            _blackFade.alpha = 0f;
+            _blackFade.interactable = false;
+            _blackFade.blocksRaycasts = false;
+        }
     }
 
     private void OnEnable()
     {
-        Services.Instance.GameManager.StateChanged += OnStateChanged;
+        if (Services.Instance != null && Services.Instance.GameManager != null)
+            Services.Instance.GameManager.StateChanged += OnStateChanged;
     }
 
     private void OnDisable()
     {
-        Services.Instance.GameManager.StateChanged -= OnStateChanged;
-        _fadeTween?.Kill();
+        if (Services.Instance != null && Services.Instance.GameManager != null)
+            Services.Instance.GameManager.StateChanged -= OnStateChanged;
+
+        _fadeSequence?.Kill();
     }
 
     private void OnStateChanged(GameState state)
     {
-        _fadeTween?.Kill();
+        _fadeSequence?.Kill();
 
         bool gameEnded = state == GameState.GameOver;
 
-        _fadeTween = _panel
-            .DOFade(gameEnded ? 1f : 0f, _fadeDuration)
-            .SetEase(Ease.OutQuad)
-            .SetUpdate(true)
-            .OnComplete(() =>
+        // Bloquea interacción mientras corre cualquier transición
+        SetPanelInteractable(false);
+
+        _fadeSequence = DOTween.Sequence().SetUpdate(true);
+
+        if (gameEnded)
+        {
+            // 1. Fade negro al máximo -> 2. Panel aparece -> 3. Fade negro desaparece
+            if (_blackFade != null)
+                _fadeSequence.Append(_blackFade.DOFade(1f, _fadeDuration).SetEase(Ease.OutQuad));
+
+            if (_panel != null)
+                _fadeSequence.Append(_panel.DOFade(1f, _fadeDuration).SetEase(Ease.OutQuad));
+
+            if (_blackFade != null)
+                _fadeSequence.Append(_blackFade.DOFade(0f, _fadeDuration).SetEase(Ease.InQuad));
+
+            _fadeSequence.OnComplete(() =>
             {
-                _panel.interactable = gameEnded;
-                _panel.blocksRaycasts = gameEnded;
+                SetPanelInteractable(true);
             });
+        }
+        else
+        {
+            // Al salir de GameOver: oculta panel y limpia fade negro
+            if (_panel != null)
+                _fadeSequence.Append(_panel.DOFade(0f, _fadeDuration).SetEase(Ease.InQuad));
+
+            if (_blackFade != null)
+                _fadeSequence.Append(_blackFade.DOFade(0f, _fadeDuration).SetEase(Ease.InQuad));
+
+            _fadeSequence.OnComplete(() =>
+            {
+                SetPanelInteractable(false);
+            });
+        }
+    }
+
+    private void SetPanelInteractable(bool active)
+    {
+        if (_panel == null) return;
+
+        _panel.interactable = active;
+        _panel.blocksRaycasts = active;
     }
 
     public void RestartGame()
