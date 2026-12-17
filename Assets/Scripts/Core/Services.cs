@@ -6,6 +6,9 @@ public class Services : MonoBehaviour
     public static Services Instance { get; private set; }
 
     public PrefabPool PrefabPool { get; private set; }
+    public SettingsManager Settings {get; private set; }
+    public AudioManager Audio {get; private set; }
+
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
@@ -29,5 +32,7 @@ public class Services : MonoBehaviour
     private void Initialize()
     {
         PrefabPool = GetComponent<PrefabPool>();
+        Settings = GetComponent<SettingsManager>();
+        Audio = GetComponent<AudioManager>();
     }
 }

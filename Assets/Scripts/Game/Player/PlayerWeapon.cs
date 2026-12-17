@@ -1,19 +1,20 @@
+using System;
 using UnityEngine;
 
 public class PlayerWeapon : MonoBehaviour
 {
+    public event Action<bool> OnTargetDetected;
+    
     [Header("References")]
-    [SerializeField]
-    private Transform _camera;
+    [SerializeField] private Transform _camera;
 
-    [SerializeField]
-    private Bloodlust _bloodlust;
+    [SerializeField] private Bloodlust _bloodlust;
 
-    [SerializeField]
-    private Animator _handAnimator;
+    [SerializeField] private Animator _handAnimator;
 
-    [SerializeField]
-    private PlayerInputs _inputs;
+    [SerializeField] private PlayerInputs _inputs;
+    [SerializeField] private MuzzleChargeOrbController _orbEffect;
+
 
     [Header("Weapon Settings")]
     [SerializeField]
@@ -24,9 +25,9 @@ public class PlayerWeapon : MonoBehaviour
 
     [SerializeField]
     private float _cooldown;
-
     private Vector3 RayDir => _camera.forward;
     private float _shootCooldown = 0;
+    public bool IsHittingTarget {get; private set;}
 
     void OnEnable()
     {
@@ -37,6 +38,19 @@ public class PlayerWeapon : MonoBehaviour
     {
         if (_shootCooldown > 0)
             _shootCooldown -= Time.deltaTime;
+
+        CheckTarget();
+    }
+
+    private void CheckTarget()
+    {
+        bool current = IsHittingTarget;
+        IsHittingTarget = Physics.Raycast(_camera.transform.position, RayDir, out RaycastHit hit, _range, _hitLayers );
+
+        if(current != IsHittingTarget)
+        {
+            OnTargetDetected?.Invoke(IsHittingTarget);
+        }
     }
 
     private void Shoot()
@@ -78,5 +92,7 @@ public class PlayerWeapon : MonoBehaviour
             debugColor,
             5f
         );
+
+        _orbEffect.TriggerShot();
     }
 }

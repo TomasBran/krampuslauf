@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: acf2ecffba680bd4ca1e2c98779b0daf
+guid: 4540751087918f34296df8c9ab658707
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 325525752403426053
-    second: BloodBarFull_Alone_0
+      213: -3066175023494645974
+    second: "Vi\xF1eta_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,27 +98,40 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BloodBarFull_Alone_0
+      name: "Vi\xF1eta_0"
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1500
-        height: 200
+        width: 1920
+        height: 1080
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 400, y: 300, z: 400, w: 300}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 50b7f3572ff748400800000000000000
-      internalID: 325525752403426053
+      spriteID: a273d69bf02c275d0800000000000000
+      internalID: -3066175023494645974
       vertices: []
       indices: 
       edges: []
@@ -127,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f290cd9a2166b914dba70e460e23235c
     internalID: 0
     vertices: []
     indices: 
@@ -137,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BloodBarFull_Alone_0: 325525752403426053
+      "Vi\xF1eta_0": -3066175023494645974
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -8,7 +8,6 @@ public class AudioManager : MonoBehaviour
     private const string MusicVolumeName = "MusicVolume";
     private const string SFXVolumeName = "SFXVolume";
     private const string GlobalVolumeName = "GlobalVolume";
-
     private const int DefaultVolume = 8;
 
     [Header("References")]
@@ -20,10 +19,10 @@ public class AudioManager : MonoBehaviour
     [Header("Config")]
     [SerializeField] private float _fadeTime = 1;
 
-    [Header("Sliders")]
-    [SerializeField] private Slider _globalSlider;
-    [SerializeField] private Slider _musicSlider;
-    [SerializeField] private Slider _sfxSlider;
+    // [Header("Sliders")]
+    // [SerializeField] private Slider _globalSlider;
+    // [SerializeField] private Slider _musicSlider;
+    // [SerializeField] private Slider _sfxSlider;
     private AudioSource _currentMusic;
     private Coroutine _fadeRoutine;
 
@@ -34,10 +33,7 @@ public class AudioManager : MonoBehaviour
     private void Awake() 
     {
         _currentMusic = _musicA;    
-    }
 
-    void Start()
-    {
         MusicVolume = PlayerPrefs.GetInt(MusicVolumeName, DefaultVolume);
         SFXVolume = PlayerPrefs.GetInt(SFXVolumeName, DefaultVolume);
         GlobalVolume = PlayerPrefs.GetInt(GlobalVolumeName, DefaultVolume);
@@ -45,10 +41,6 @@ public class AudioManager : MonoBehaviour
         ApplyVolume(MusicVolumeName, MusicVolume);
         ApplyVolume(SFXVolumeName, SFXVolume);
         ApplyVolume(GlobalVolumeName, GlobalVolume);
-
-        _sfxSlider.value = SFXVolume;
-        _globalSlider.value = GlobalVolume;
-        _musicSlider.value = MusicVolume;
     }
 
     public void PlayMusic(AudioClip clip)
