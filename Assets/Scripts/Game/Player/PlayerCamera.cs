@@ -11,9 +11,6 @@ public class PlayerCamera : MonoBehaviour
 
     [Header("Config")]
     [SerializeField]
-    private float _sensitivity = 1;
-
-    [SerializeField]
     private float _upAngleLimit = 40;
 
     [SerializeField]
@@ -41,10 +38,12 @@ public class PlayerCamera : MonoBehaviour
 
     public void ApplyCameraRotationMouse()
     {
-        _verticalLookAngle += -_inputs.LookInput.y * _sensitivity * Time.deltaTime;
+        float sensitivity = Services.Instance.Settings.Sensitivity;
+
+        _verticalLookAngle += -_inputs.LookInput.y * sensitivity * Time.deltaTime;
         _verticalLookAngle = Mathf.Clamp(_verticalLookAngle, -_upAngleLimit, _downAngleLimit);
 
-        _horizontalLookAngle += _inputs.LookInput.x * _sensitivity * Time.deltaTime;
+        _horizontalLookAngle += _inputs.LookInput.x * sensitivity * Time.deltaTime;
         _horizontalLookAngle = Mathf.Clamp(
             _horizontalLookAngle,
             -_horizontalAngleLimit,

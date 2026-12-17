@@ -97,4 +97,13 @@ public class GameManager : MonoBehaviour
         _input.OnPause -= OnPausePressed;
         _input = null;
     }
+
+    public void ExitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
 }

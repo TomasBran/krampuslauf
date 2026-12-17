@@ -8,28 +8,71 @@ public class UISlider : MonoBehaviour
         GlobalVolume,
         SFXVolume,
         MusicVolume,
-        Sensitivity
+        Sensitivity,
     }
 
-    [SerializeField] private SliderType _type;
-    [SerializeField] private Slider _slider;
+    [SerializeField]
+    private SliderType _type;
 
-    void Start()
+    [SerializeField]
+    private Slider _slider;
+
+    private void Start()
+    {
+        InitializeSlider();
+        _slider.onValueChanged.AddListener(OnSliderChanged);
+    }
+
+    private void OnDestroy()
+    {
+        _slider.onValueChanged.RemoveListener(OnSliderChanged);
+    }
+
+    private void InitializeSlider()
     {
         switch (_type)
         {
             case SliderType.GlobalVolume:
-            _slider.value = Services.Instance.Audio.GlobalVolume;
-            break;
+                _slider.value = Services.Instance.Audio.GlobalVolume;
+                break;
+
             case SliderType.SFXVolume:
-            _slider.value = Services.Instance.Audio.SFXVolume;
-            break;
+                _slider.value = Services.Instance.Audio.SFXVolume;
+                break;
+
             case SliderType.MusicVolume:
-            _slider.value = Services.Instance.Audio.MusicVolume;
-            break;
+                _slider.value = Services.Instance.Audio.MusicVolume;
+                break;
+
             case SliderType.Sensitivity:
-            _slider.value = Services.Instance.Settings.Sensitivity;
-            break;
+                _slider.value = Mathf.InverseLerp(
+                    0.2f,
+                    15f,
+                    Services.Instance.Settings.Sensitivity
+                );
+                break;
+        }
+    }
+
+    private void OnSliderChanged(float value)
+    {
+        switch (_type)
+        {
+            case SliderType.GlobalVolume:
+                Services.Instance.Audio.SetGlobalVolume(Mathf.RoundToInt(value));
+                break;
+
+            case SliderType.SFXVolume:
+                Services.Instance.Audio.SetSFXVolume(Mathf.RoundToInt(value));
+                break;
+
+            case SliderType.MusicVolume:
+                Services.Instance.Audio.SetMusicVolume(Mathf.RoundToInt(value));
+                break;
+
+            case SliderType.Sensitivity:
+                Services.Instance.Settings.SetSensitivity(value);
+                break;
         }
     }
 }

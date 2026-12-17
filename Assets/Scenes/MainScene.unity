@@ -580,9 +580,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c00c46574b395c540ae953a24c746b14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsManager
-  _maxSens: 2
+  _maxSens: 15
   _minSens: 0.2
-  _sensitivity: 1
+  _sensitivity: 15
 --- !u!114 &1846747744
 MonoBehaviour:
   m_ObjectHideFlags: 0
