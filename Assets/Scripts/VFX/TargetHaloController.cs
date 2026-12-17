@@ -82,6 +82,8 @@ public class TargetHaloController : MonoBehaviour
     {
         if (_haloRenderer == null) return;
 
+        if(_propBlock == null) _propBlock = new MaterialPropertyBlock();
+
         _haloRenderer.GetPropertyBlock(_propBlock);
         _propBlock.SetColor(HaloColorId, haloCol);
         _propBlock.SetColor(CoreColorId, coreCol);

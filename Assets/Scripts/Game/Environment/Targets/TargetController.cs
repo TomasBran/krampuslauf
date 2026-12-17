@@ -4,9 +4,11 @@ using UnityEngine;
 public class TargetController : MonoBehaviour, IDamageable
 {
     [Header("References")]
+    [SerializeField] private ParticleSystem _deadParticles;
     [SerializeField] private TargetHaloController _haloController;
     [SerializeField]
     private TargetVisuals _visuals;
+    [SerializeField] private Transform _localPivot;
 
     [SerializeField]
     private Billboard _billboard;
@@ -34,7 +36,6 @@ public class TargetController : MonoBehaviour, IDamageable
 
     [SerializeField]
     private Vector3 _hitRotation = new Vector3(0f, 360f, 0f);
-
     private Sequence _popUpSequence;
     private Sequence _hitSequence;
     private Vector3 _originPos;
@@ -48,6 +49,8 @@ public class TargetController : MonoBehaviour, IDamageable
 
     public void Spawn()
     {
+        _deadParticles.Stop();
+
         _popUpSequence?.Kill();
         _hitSequence?.Kill();
 
@@ -57,7 +60,9 @@ public class TargetController : MonoBehaviour, IDamageable
         _originPos = transform.position;
         _targetTopY = _originPos.y + _popUpHeight;
 
-        transform.rotation = Quaternion.identity;
+        _localPivot.localRotation = Quaternion.identity;
+        _localPivot.localPosition = Vector3.zero;
+        _haloController.ResetHalo();
 
         _visuals.GenerateChild();
 
@@ -111,6 +116,7 @@ public class TargetController : MonoBehaviour, IDamageable
         _popUpSequence?.Kill();
         HitEffect();
         _haloController.OnTargetHit();
+        _deadParticles.Play();
     }
     #endregion
 
@@ -129,8 +135,8 @@ public class TargetController : MonoBehaviour, IDamageable
         );
 
         _hitSequence.Join(
-            transform
-                .DORotate(_hitRotation, _hitDuration, RotateMode.FastBeyond360)
+            _localPivot
+                .DOLocalRotate(_hitRotation, _hitDuration, RotateMode.FastBeyond360)
                 .SetEase(Ease.OutBounce)
         );
 

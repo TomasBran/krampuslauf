@@ -36,7 +36,7 @@ public class PrefabPool : MonoBehaviour
         }
 
         // Si no hay ninguna copia libre, se crea una y se apunta de que prefab es
-        GameObject created = Instantiate(prefab, position, prefab.transform.rotation, parent);
+        GameObject created = Instantiate(prefab, position, Quaternion.identity, parent);
         _prefabOff.Add(created, prefab);
         return created;
     }

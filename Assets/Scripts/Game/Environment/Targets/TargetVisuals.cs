@@ -3,6 +3,7 @@ using UnityEngine;
 public class TargetVisuals : MonoBehaviour
 {   
     [Header("References")]
+
     [Header("Normal")]
     [SerializeField] private SpriteRenderer _bodySprite;
     [SerializeField] private SpriteRenderer _faceSprite;

@@ -15,5 +15,7 @@ public class Billboard : MonoBehaviour
             return;
 
         transform.LookAt(_camera.transform);
+        transform.Rotate(Vector3.up, 180f);
+
     }
 }

@@ -13,6 +13,7 @@ public class TargetSpawner : MonoBehaviour
 
     [SerializeField]
     private float _spawnDistance = 30f;
+    [SerializeField] private float _spawnHeight = 1;
 
     private Transform _player;
     private Renderer _planeRenderer;
@@ -53,7 +54,7 @@ public class TargetSpawner : MonoBehaviour
         }
 
         float distance = _spawnPoint.z - _player.position.z;
-
+        
         if (distance <= _spawnDistance)
         {
             SpawnTarget(_spawnPoint);
@@ -69,7 +70,7 @@ public class TargetSpawner : MonoBehaviour
         int chance = Random.Range(0, 100);
 
         if (chance < _spawnChance)
-            Services.Instance.PrefabPool.Get(_targetPrefab, spawnPoint, transform);
+            Services.Instance.PrefabPool.Get(_targetPrefab, spawnPoint, null);
     }
 
     private Vector3 GetRandomPoint()
@@ -78,7 +79,7 @@ public class TargetSpawner : MonoBehaviour
 
         return new Vector3(
             Random.Range(bounds.min.x, bounds.max.x),
-            bounds.max.y,
+            bounds.max.y + _spawnHeight,
             Random.Range(bounds.min.z, bounds.max.z)
         );
     }
