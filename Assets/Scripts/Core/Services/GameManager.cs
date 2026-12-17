@@ -7,27 +7,14 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private SceneManager _sceneManager;
 
+    [SerializeField]
+    private PrefabPool _prefabPool;
+
     public event Action<GameState> StateChanged;
 
     private PlayerInputs _input;
 
     public GameState State { get; private set; }
-
-    private void OnEnable()
-    {
-        if (!_input)
-            return;
-
-        _input.OnPause += OnPausePressed;
-    }
-
-    private void OnDisable()
-    {
-        if (!_input)
-            return;
-
-        _input.OnPause -= OnPausePressed;
-    }
 
     private void Awake()
     {
@@ -48,8 +35,6 @@ public class GameManager : MonoBehaviour
 
     public void OnPausePressed()
     {
-        Debug.Log("PAUSE PRESSED");
-
         switch (State)
         {
             case GameState.Paused:
@@ -82,6 +67,7 @@ public class GameManager : MonoBehaviour
     public void GoToMainMenu()
     {
         SetState(GameState.MainMenu);
+        _prefabPool.Clear();
         _sceneManager.SetScene(Scene.MainMenu);
     }
 
@@ -100,11 +86,15 @@ public class GameManager : MonoBehaviour
     public void RegisterInput(PlayerInputs input)
     {
         _input = input;
+        _input.OnPause += OnPausePressed;
     }
 
     public void UnregisterInput(PlayerInputs input)
     {
-        if (_input == input)
-            _input = null;
+        if (_input != input)
+            return;
+
+        _input.OnPause -= OnPausePressed;
+        _input = null;
     }
 }

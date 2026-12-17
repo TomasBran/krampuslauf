@@ -319,7 +319,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 408479300}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &408479303
 Camera:
   m_ObjectHideFlags: 0
@@ -596,6 +596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _sceneManager: {fileID: 1846747748}
+  _prefabPool: {fileID: 1846747745}
 --- !u!114 &1846747745
 MonoBehaviour:
   m_ObjectHideFlags: 0

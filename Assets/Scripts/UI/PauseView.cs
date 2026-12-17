@@ -46,4 +46,14 @@ public class PauseView : MonoBehaviour
             obj.SetActive(!isMainMenu);
         }
     }
+
+    public void ResumeGame()
+    {
+        Services.Instance.GameManager.OnPausePressed();
+    }
+
+    public void GoToMainMenu()
+    {
+        Services.Instance.GameManager.GoToMainMenu();
+    }
 }

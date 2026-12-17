@@ -14,14 +14,12 @@ public class PlayerInputs : MonoBehaviour
     void Awake()
     {
         _inputs = new GameInputs();
-        _inputs.Player.Enable();
         Services.Instance.GameManager.RegisterInput(this);
     }
 
     void OnEnable()
     {
         _inputs.Player.Enable();
-
         _inputs.Player.Look.performed += Look;
         _inputs.Player.Look.canceled += Look;
         _inputs.Player.Move.performed += PositionSwitch;

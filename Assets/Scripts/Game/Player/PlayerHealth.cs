@@ -5,6 +5,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 {
     public event Action TookDamage;
 
+    [Header("References")]
+    [SerializeField]
+    private Bloodlust _bloodlust;
+
     [Header("Settings")]
     [SerializeField]
     private int _maxLives;
@@ -15,6 +19,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     void Awake()
     {
         Revive();
+    }
+
+    void Update()
+    {
+        CheckBloodLust();
     }
 
     public void Revive()
@@ -41,5 +50,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         _isDead = true;
         Services.Instance.GameManager.LoseGame();
+    }
+
+    private void CheckBloodLust()
+    {
+        if (_bloodlust.IsDepleted && !_isDead)
+        {
+            Die();
+        }
     }
 }

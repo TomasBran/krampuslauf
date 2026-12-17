@@ -3,18 +3,25 @@ using UnityEngine;
 public class Bloodlust : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private BloodlustUI _ui;
+    [SerializeField]
+    private BloodlustUI _ui;
 
     [Header("Settings")]
-    [SerializeField] private float _maxValue;
-    [SerializeField] private float _consumptionRate;
+    [SerializeField]
+    private float _maxValue;
+
+    [SerializeField]
+    private float _consumptionRate;
 
     [Header("Restore Values")]
-    [SerializeField] private float _hitRestore;
+    [SerializeField]
+    private float _hitRestore;
 
     private float _currentValue;
     private bool _isEnabled;
     public float ClampedValue => _currentValue / _maxValue;
+
+    public bool IsDepleted => _currentValue <= 0;
 
     void Awake()
     {
@@ -23,7 +30,8 @@ public class Bloodlust : MonoBehaviour
 
     void Update()
     {
-        if(!_isEnabled) return;
+        if (!_isEnabled)
+            return;
         Consume();
     }
 
@@ -31,7 +39,7 @@ public class Bloodlust : MonoBehaviour
     {
         Restore(_hitRestore);
     }
-    
+
     public void Restart(bool autoEnable)
     {
         Restore(_maxValue);
@@ -56,7 +64,7 @@ public class Bloodlust : MonoBehaviour
     {
         _isEnabled = true;
     }
-    
+
     private void Consume()
     {
         _currentValue -= _consumptionRate * Time.deltaTime;
