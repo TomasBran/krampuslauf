@@ -103,6 +103,7 @@ public class PlayerWeapon : MonoBehaviour
                 if (hit.collider.TryGetComponent(out TargetController target) && !target.HasBeenHit)
                 {
                     _bloodlust.TargetHit();
+                    Services.Instance.AudioLibrary.PlayHitSound();
                 }
 
                 damageable.TakeDamage();
