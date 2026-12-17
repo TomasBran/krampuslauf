@@ -2898,9 +2898,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8032304162642177653, guid: 2ec3bb8abb9b1994ca8346774264286e, type: 3}
+      propertyPath: _hitPrefab
+      value: 
+      objectReference: {fileID: 6946522180756092057, guid: 93a81aa691cdf8344981c43212a6c7e4, type: 3}
+    - target: {fileID: 8032304162642177653, guid: 2ec3bb8abb9b1994ca8346774264286e, type: 3}
       propertyPath: _orbEffect
       value: 
       objectReference: {fileID: 1048623508}
+    - target: {fileID: 8032304162642177653, guid: 2ec3bb8abb9b1994ca8346774264286e, type: 3}
+      propertyPath: _bulletPrefab
+      value: 
+      objectReference: {fileID: 4625074884852303686, guid: 862fd0badbb43f741ad2702c69fc361c, type: 3}
+    - target: {fileID: 8032304162642177653, guid: 2ec3bb8abb9b1994ca8346774264286e, type: 3}
+      propertyPath: _shootingPoint
+      value: 
+      objectReference: {fileID: 1176620994}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -3156,13 +3168,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MuzzleChargeOrbController
   _orbRenderer: {fileID: 1048623506}
+  _alphaPropertyName: _Alpha
+  _chargePropertyName: _Charge
+  _triggerOnClick: 1
   _decaySpeed: 1.4
-  _decayCurve:
+  _chargeCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -3171,7 +3186,40 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _alphaCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
       value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.75
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -3224,9 +3272,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1176620994}
   m_Layer: 0
-  m_Name: Target
+  m_Name: ShootingPoint
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -5938655980376293919, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1

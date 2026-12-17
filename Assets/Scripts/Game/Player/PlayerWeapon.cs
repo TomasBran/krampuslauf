@@ -14,7 +14,7 @@ public class PlayerWeapon : MonoBehaviour
 
     [SerializeField] private PlayerInputs _inputs;
     [SerializeField] private MuzzleChargeOrbController _orbEffect;
-
+    [SerializeField] private Transform _shootingPoint;
 
     [Header("Weapon Settings")]
     [SerializeField]
@@ -25,6 +25,11 @@ public class PlayerWeapon : MonoBehaviour
 
     [SerializeField]
     private float _cooldown;
+
+    [Header("Visual Effects")]
+    [SerializeField] private GameObject _bulletPrefab;
+    [SerializeField] private GameObject _hitPrefab;
+
     private Vector3 RayDir => _camera.forward;
     private float _shootCooldown = 0;
     public bool IsHittingTarget {get; private set;}
@@ -78,12 +83,20 @@ public class PlayerWeapon : MonoBehaviour
             {
                 damageable.TakeDamage();
                 _bloodlust.TargetHit();
+                SpawnBullet(hit.point);
+                SpawnHit(hit.point);
+                
                 debugColor = Color.green;
             }
             else
             {
                 debugColor = Color.yellow;
             }
+        } 
+        else
+        {
+            Vector3 target = _camera.transform.position + RayDir * _range;
+            SpawnBullet(target);
         }
 
         Debug.DrawLine(
@@ -94,5 +107,20 @@ public class PlayerWeapon : MonoBehaviour
         );
 
         _orbEffect.TriggerShot();
+    }
+
+    private void SpawnBullet(Vector3 target)
+    {
+        GameObject bullet = Services.Instance.PrefabPool.Get(_bulletPrefab, _shootingPoint.position, null);
+
+        if(bullet.TryGetComponent(out BulletTrace trace))
+        {
+            trace.Initialize(target);
+        }
+    }
+
+    private void SpawnHit(Vector3 hit)
+    {
+        Services.Instance.PrefabPool.Get(_hitPrefab, hit, null);
     }
 }

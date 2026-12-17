@@ -15,25 +15,28 @@ Shader "Custom/CartoonMuzzleOrbStylizedURP"
         _Charge ("Charge", Range(0, 1)) = 0
         _EmissionStrength ("Emission Strength", Range(0, 12)) = 4.0
         _ChargeSizeBoost ("Size Boost On Charge", Range(0, 1.5)) = 0.35
+
+        _Alpha ("Alpha / Opacity", Range(0, 1)) = 0.0
     }
 
     SubShader
     {
         Tags
         {
-            "RenderType" = "Opaque"
+            "RenderType" = "Transparent"
             "RenderPipeline" = "UniversalPipeline"
-            "Queue" = "Geometry"
+            "Queue" = "Transparent"
         }
 
         Pass
         {
-            Name "SimpleTest"
+            Name "UniversalForward"
             Tags { "LightMode" = "UniversalForward" }
 
-            ZWrite On
+            ZWrite Off
             ZTest LEqual
             Cull Back
+            Blend SrcAlpha OneMinusSrcAlpha
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -55,17 +58,18 @@ Shader "Custom/CartoonMuzzleOrbStylizedURP"
             };
 
             CBUFFER_START(UnityPerMaterial)
-                half4 _BaseColor;
-                half4 _OutlineColor;
-                half _OutlineWidth;
-                half4 _HotColor;
-                half4 _CoreWhiteColor;
-                half _CoreRadius;
-                half _CoreSoftness;
-                half _CoreWhiteStrength;
-                half _Charge;
-                half _EmissionStrength;
-                half _ChargeSizeBoost;
+                float4 _BaseColor;
+                float4 _OutlineColor;
+                float _OutlineWidth;
+                float4 _HotColor;
+                float4 _CoreWhiteColor;
+                float _CoreRadius;
+                float _CoreSoftness;
+                float _CoreWhiteStrength;
+                float _Charge;
+                float _EmissionStrength;
+                float _ChargeSizeBoost;
+                float _Alpha;
             CBUFFER_END
 
             Varyings vert(Attributes IN)
@@ -73,6 +77,7 @@ Shader "Custom/CartoonMuzzleOrbStylizedURP"
                 Varyings OUT;
                 float charge = saturate(_Charge);
                 float3 pos = IN.positionOS.xyz * (1.0 + charge * _ChargeSizeBoost);
+
                 VertexPositionInputs posInputs = GetVertexPositionInputs(pos);
                 VertexNormalInputs normInputs = GetVertexNormalInputs(IN.normalOS);
 
@@ -88,40 +93,33 @@ Shader "Custom/CartoonMuzzleOrbStylizedURP"
                 float3 V = normalize(IN.viewDirWS);
                 float ndotv = saturate(dot(N, V));
 
-                // 0 en el centro de la esfera, 1 hacia el borde
                 float radialFromCenter = 1.0 - ndotv;
 
-                // Máscara del núcleo central: 1 en el centro, 0 hacia el borde
                 float coreMask = 1.0 - smoothstep(
                     max(0.0, _CoreRadius - _CoreSoftness),
                     min(1.0, _CoreRadius + _CoreSoftness),
                     radialFromCenter
                 );
 
-                // Borde tipo outline
                 float outlineMask = step(1.0 - saturate(_OutlineWidth * 2.5), radialFromCenter);
 
-                // Toon de 2 tonos simple
                 float ndotl = saturate(dot(N, normalize(float3(0.4, 0.7, -0.5))));
                 float toon = ndotl > 0.45 ? 1.0 : 0.6;
 
-                half3 body = lerp(_BaseColor.rgb * 0.65, _BaseColor.rgb * toon, 0.8);
+                float3 body = lerp(_BaseColor.rgb * 0.65, _BaseColor.rgb * toon, 0.8);
                 body = lerp(body, _OutlineColor.rgb, outlineMask);
 
-                // Cambio de tono al rojo según _Charge y centro aclarado hacia blanco
                 float charge = saturate(_Charge);
-                half3 hotBase = _HotColor.rgb * (1.0 + _EmissionStrength * 0.35);
+                float3 hotBase = _HotColor.rgb * (1.0 + _EmissionStrength * 0.35);
 
-                // El centro tira hacia _CoreWhiteColor cuando hay carga (y un toque sutil en reposo)
                 float whiteAmount = saturate(coreMask * _CoreWhiteStrength * (0.2 + 0.8 * charge));
-                half3 chargedColor = lerp(hotBase, _CoreWhiteColor.rgb * (1.0 + _EmissionStrength), whiteAmount);
+                float3 chargedColor = lerp(hotBase, _CoreWhiteColor.rgb * (1.0 + _EmissionStrength), whiteAmount);
 
-                // Si es el borde de outline, lo mantenemos un poco más oscuro salvo que esté a tope
                 chargedColor = lerp(chargedColor, chargedColor * 0.65, outlineMask * (1.0 - charge * 0.5));
 
-                half3 finalCol = lerp(body, chargedColor, charge);
+                float3 finalCol = lerp(body, chargedColor, charge);
 
-                return half4(finalCol, 1.0);
+                return half4(finalCol, saturate(_Alpha));
             }
             ENDHLSL
         }

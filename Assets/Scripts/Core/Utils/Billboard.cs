@@ -14,6 +14,6 @@ public class Billboard : MonoBehaviour
         if (_camera == null)
             return;
 
-        transform.forward = _camera.transform.forward;
+        transform.LookAt(_camera.transform);
     }
 }

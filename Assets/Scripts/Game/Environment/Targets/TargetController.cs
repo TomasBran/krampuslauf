@@ -4,6 +4,7 @@ using UnityEngine;
 public class TargetController : MonoBehaviour, IDamageable
 {
     [Header("References")]
+    [SerializeField] private TargetHaloController _haloController;
     [SerializeField]
     private TargetVisuals _visuals;
 
@@ -109,6 +110,7 @@ public class TargetController : MonoBehaviour, IDamageable
 
         _popUpSequence?.Kill();
         HitEffect();
+        _haloController.OnTargetHit();
     }
     #endregion
 
