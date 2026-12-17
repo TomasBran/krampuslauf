@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "krampuslauf.slnx",
+    "dotnet.defaultSolution": "Krampuslauf.slnx",
     "git.ignoreLimitWarning": true
 }

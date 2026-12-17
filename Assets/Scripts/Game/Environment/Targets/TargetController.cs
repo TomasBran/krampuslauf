@@ -4,11 +4,17 @@ using UnityEngine;
 public class TargetController : MonoBehaviour, IDamageable
 {
     [Header("References")]
-    [SerializeField] private ParticleSystem _deadParticles;
-    [SerializeField] private TargetHaloController _haloController;
+    [SerializeField]
+    private ParticleSystem _deadParticles;
+
+    [SerializeField]
+    private TargetHaloController _haloController;
+
     [SerializeField]
     private TargetVisuals _visuals;
-    [SerializeField] private Transform _localPivot;
+
+    [SerializeField]
+    private Transform _localPivot;
 
     [SerializeField]
     private Billboard _billboard;

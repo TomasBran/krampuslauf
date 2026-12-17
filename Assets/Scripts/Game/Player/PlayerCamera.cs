@@ -58,4 +58,12 @@ public class PlayerCamera : MonoBehaviour
         transform.localRotation = Quaternion.Euler(_verticalLookAngle, 0, 0);
         _player.rotation = Quaternion.Euler(0, _horizontalLookAngle, 0);
     }
+
+    public void SetSensitivity(float sensitivity)
+    {
+        if (sensitivity < 0 || sensitivity > 30)
+            return;
+
+        _sensitivity = sensitivity;
+    }
 }

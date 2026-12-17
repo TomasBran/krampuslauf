@@ -13,7 +13,9 @@ public class TargetSpawner : MonoBehaviour
 
     [SerializeField]
     private float _spawnDistance = 30f;
-    [SerializeField] private float _spawnHeight = 1;
+
+    [SerializeField]
+    private float _spawnHeight = 1;
 
     private Transform _player;
     private Renderer _planeRenderer;
@@ -54,7 +56,7 @@ public class TargetSpawner : MonoBehaviour
         }
 
         float distance = _spawnPoint.z - _player.position.z;
-        
+
         if (distance <= _spawnDistance)
         {
             SpawnTarget(_spawnPoint);

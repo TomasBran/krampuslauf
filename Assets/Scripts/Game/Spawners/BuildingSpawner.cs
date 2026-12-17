@@ -72,7 +72,7 @@ public class BuildingSpawner : MonoBehaviour
 
     private GameObject SpawnBuilding(GameObject prefabBuilding, Vector3 spawnPosition)
     {
-        GameObject building = _prefabPool.Get(prefabBuilding, spawnPosition, transform);
+        GameObject building = _prefabPool.Get(prefabBuilding, spawnPosition, null);
 
         building.transform.localScale = prefabBuilding.transform.localScale * 2f;
 

@@ -721,6 +721,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7336797052433106097}
+  - component: {fileID: 8160319355251946243}
   m_Layer: 3
   m_Name: VisualRoot
   m_TagString: Untagged
@@ -747,6 +748,18 @@ Transform:
   - {fileID: 3306700566506710154}
   m_Father: {fileID: 7491136700964280079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8160319355251946243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7825205851382470561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfb58ca1cb557ce4e9f991eb756f44fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard
 --- !u!1 &8142315215271996318
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,7 +773,6 @@ GameObject:
   - component: {fileID: 3573351037396392068}
   - component: {fileID: 3862803166159246259}
   - component: {fileID: 3599394320363704839}
-  - component: {fileID: 8421029756496799549}
   m_Layer: 3
   m_Name: TargetChild
   m_TagString: Untagged
@@ -799,8 +811,7 @@ MonoBehaviour:
   _deadParticles: {fileID: 5890395924734191540}
   _haloController: {fileID: 3862803166159246259}
   _visuals: {fileID: 3573351037396392068}
-  _localPivot: {fileID: 7336797052433106097}
-  _billboard: {fileID: 8421029756496799549}
+  _billboard: {fileID: 8160319355251946243}
   _popUpHeight: 2
   _popUpDuration: 1
   _popUpWait: 2
