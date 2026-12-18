@@ -94,7 +94,7 @@ AudioMixerController:
     - d4895934b02941745aa2a8a08073bd6d
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: 24500006}
+  m_TargetSnapshot: {fileID: 4076476353164706940}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -141,8 +141,8 @@ AudioMixerSnapshotController:
   m_SnapshotID: 54af3825ad606594ea7dd6854cb35a57
   m_FloatValues:
     0d50c2f013ac7ae4eafd5d8252f2f5da: 22000
-    edd091175d952c34cb2ce2db8ea07689: -80
-    9e689b2d26e20ef45afb1447927c65ae: -38.5
+    edd091175d952c34cb2ce2db8ea07689: -64.2
+    9e689b2d26e20ef45afb1447927c65ae: 2.5
   m_TransitionOverrides: {}
 --- !u!244 &240758224853821893
 AudioMixerEffectController:
@@ -167,8 +167,7 @@ AudioMixerGroupController:
   m_Name: SFX
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 906783c722448744682a274517cdea3b
-  m_Children:
-  - {fileID: -333362311697442072}
+  m_Children: []
   m_Volume: 08a4342da9d07ed419d352d34769199a
   m_Pitch: e356e81ea2579424faca9dd8c41c0314
   m_Send: 00000000000000000000000000000000
@@ -201,7 +200,8 @@ AudioMixerGroupController:
   m_Name: Music
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 8b60420783f9fc948811ad211e9b5bf2
-  m_Children: []
+  m_Children:
+  - {fileID: -333362311697442072}
   m_Volume: edd091175d952c34cb2ce2db8ea07689
   m_Pitch: 632fe70ab82578f49aeaf38f2649ba30
   m_Send: 00000000000000000000000000000000

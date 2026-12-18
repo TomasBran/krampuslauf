@@ -111,8 +111,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 842461271
+  m_SortingLayer: 1
   m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 5a6bd93fee091bd419934b2557deb746, type: 3}
@@ -203,8 +203,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 28513845
-  m_SortingLayer: 0
+  m_SortingLayerID: 842461271
+  m_SortingLayer: 1
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1192801289, guid: 8205cc52c7a565a4b94a746b68ec5fcb, type: 3}
@@ -295,7 +295,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -571175203
+  m_SortingLayerID: 842461271
   m_SortingLayer: 1
   m_SortingOrder: 1
   m_MaskInteraction: 0
@@ -387,8 +387,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 28513845
-  m_SortingLayer: 0
+  m_SortingLayerID: 842461271
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1007379545, guid: d6f54d8878cada447b7b657eda534b2a, type: 3}
@@ -479,8 +479,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 28513845
-  m_SortingLayer: 0
+  m_SortingLayerID: 842461271
+  m_SortingLayer: 1
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1610010882, guid: 95fc5414059cb0040a5739f8cb242d51, type: 3}
@@ -571,7 +571,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -571175203
+  m_SortingLayerID: 842461271
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
@@ -697,7 +697,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -571175203
+  m_SortingLayerID: 842461271
   m_SortingLayer: 1
   m_SortingOrder: 2
   m_MaskInteraction: 0
@@ -3202,9 +3202,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 842461271
+  m_SortingLayer: 1
+  m_SortingOrder: -2
   m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0

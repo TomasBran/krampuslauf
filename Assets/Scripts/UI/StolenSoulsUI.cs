@@ -21,12 +21,12 @@ public class StolenSouls : MonoBehaviour
 
     void Awake()
     {
-        _soulsLabel.SetText("Almas cosechadas: 0");
+        _soulsLabel.SetText("Almas: 0");
     }
 
     void Update()
     {
-        _soulsLabel.SetText("Almas Cosechadas: {0:0}", _bloodlust.TargetHitAmount);
+        _soulsLabel.SetText("Almas: {0:0}", _bloodlust.TargetHitAmount);
     }
 
     private void OnStateChanged(GameState state)

@@ -664,7 +664,7 @@ MonoBehaviour:
   _inputs: {fileID: 1697072872873946477}
   _orbEffect: {fileID: 7087450481980271298}
   _shootingPoint: {fileID: 5179665776268108420}
-  _range: 40
+  _range: 50
   _hitLayers:
     serializedVersion: 2
     m_Bits: 8

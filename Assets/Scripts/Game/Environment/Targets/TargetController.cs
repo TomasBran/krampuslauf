@@ -42,51 +42,87 @@ public class TargetController : MonoBehaviour, IDamageable
 
     [SerializeField]
     private Vector3 _hitRotation = new Vector3(0f, 360f, 0f);
+
     private Sequence _popUpSequence;
     private Sequence _hitSequence;
     private Vector3 _originPos;
     private float _targetTopY;
     private bool _hasBeenHit = false;
+    private bool _isReleasing = false;
+
     public bool HasBeenHit => _hasBeenHit;
 
-    void OnEnable()
+    private void OnEnable()
     {
         Spawn();
     }
 
+    private void OnDisable()
+    {
+        KillAllSequences();
+    }
+
+    private void OnDestroy()
+    {
+        KillAllSequences();
+    }
+
+    private void KillAllSequences()
+    {
+        if (_popUpSequence != null)
+        {
+            _popUpSequence.onComplete = null;
+            _popUpSequence.Kill();
+            _popUpSequence = null;
+        }
+
+        if (_hitSequence != null)
+        {
+            _hitSequence.onComplete = null;
+            _hitSequence.Kill();
+            _hitSequence = null;
+        }
+    }
+
     public void Spawn()
     {
-        _deadParticles.Stop();
-
-        _popUpSequence?.Kill();
-        _hitSequence?.Kill();
-
-        _billboard.enabled = true;
+        KillAllSequences();
+        _isReleasing = false;
         _hasBeenHit = false;
+
+        if (_deadParticles != null)
+            _deadParticles.Stop();
+
+        if (_billboard != null)
+            _billboard.enabled = true;
 
         _originPos = transform.position;
         _targetTopY = _originPos.y + _popUpHeight;
 
-        _localPivot.localRotation = Quaternion.identity;
-        _localPivot.localPosition = Vector3.zero;
-        _haloController.ResetHalo();
+        if (_localPivot != null)
+        {
+            _localPivot.localRotation = Quaternion.identity;
+            _localPivot.localPosition = Vector3.zero;
+        }
 
-        _visuals.GenerateChild();
+        if (_haloController != null)
+            _haloController.ResetHalo();
+
+        if (_visuals != null)
+            _visuals.GenerateChild();
 
         float safeStepDuration = Mathf.Max(0.05f, _idleStepDuration);
-        // Número par de pasos Yoyo: los impares suben a _targetTopY + _idleOffsetY
-        // y los pares vuelven exactamente a _targetTopY
         int rawSteps = Mathf.Max(2, Mathf.FloorToInt(_popUpWait / safeStepDuration));
         int evenSteps = rawSteps % 2 == 0 ? rawSteps : rawSteps + 1;
 
-        _popUpSequence = DOTween.Sequence();
+        _popUpSequence = DOTween.Sequence().SetLink(gameObject);
 
         // 1. Subida principal hasta la altura objetivo
         _popUpSequence.Append(
             transform.DOMoveY(_targetTopY, _popUpDuration, false).SetEase(Ease.OutQuad)
         );
 
-        // 2. Flotación suave arriba/abajo durante _popUpWait sin subsecuencias anidadas
+        // 2. Flotación suave arriba/abajo durante _popUpWait
         _popUpSequence.Append(
             transform
                 .DOMoveY(_targetTopY + _idleOffsetY, safeStepDuration, false)
@@ -99,39 +135,63 @@ public class TargetController : MonoBehaviour, IDamageable
             transform.DOMoveY(_originPos.y, _popUpDuration, false).SetEase(Ease.InQuad)
         );
 
-        _popUpSequence.onComplete += OnHide;
+        _popUpSequence.OnComplete(OnHide);
     }
 
     private void OnHide()
     {
-        _hitSequence?.Kill();
-        Services.Instance.PrefabPool.Release(gameObject);
+        if (_isReleasing || this == null || gameObject == null)
+            return;
 
-        // Debug.Log("Released");
-        gameObject?.SetActive(false);
+        _isReleasing = true;
+        KillAllSequences();
+
+        if (Services.Instance != null && Services.Instance.PrefabPool != null)
+        {
+            Services.Instance.PrefabPool.Release(gameObject);
+        }
+
+        gameObject.SetActive(false);
     }
 
     #region IDamageable
     public void TakeDamage()
     {
-        if (_hasBeenHit)
+        if (_hasBeenHit || _isReleasing)
             return;
 
         _hasBeenHit = true;
-        _billboard.enabled = false;
 
-        _popUpSequence?.Kill();
+        if (_billboard != null)
+            _billboard.enabled = false;
+
+        if (_popUpSequence != null)
+        {
+            _popUpSequence.onComplete = null;
+            _popUpSequence.Kill();
+            _popUpSequence = null;
+        }
+
         HitEffect();
-        _haloController.OnTargetHit();
-        _deadParticles.Play();
+
+        if (_haloController != null)
+            _haloController.OnTargetHit();
+
+        if (_deadParticles != null)
+            _deadParticles.Play();
     }
     #endregion
 
     public void HitEffect()
     {
-        _hitSequence?.Kill();
+        if (_hitSequence != null)
+        {
+            _hitSequence.onComplete = null;
+            _hitSequence.Kill();
+            _hitSequence = null;
+        }
 
-        _hitSequence = DOTween.Sequence();
+        _hitSequence = DOTween.Sequence().SetLink(gameObject);
 
         float safeStepDuration = Mathf.Max(0.05f, _idleStepDuration);
         int rawSteps = Mathf.Max(2, Mathf.FloorToInt(_popUpWait / safeStepDuration));
@@ -141,13 +201,15 @@ public class TargetController : MonoBehaviour, IDamageable
             transform.DOMoveY(_targetTopY, _hitDuration, false).SetEase(Ease.OutBounce)
         );
 
-        _hitSequence.Join(
-            _localPivot
-                .DOLocalRotate(_hitRotation, _hitDuration, RotateMode.FastBeyond360)
-                .SetEase(Ease.OutBounce)
-        );
+        if (_localPivot != null)
+        {
+            _hitSequence.Join(
+                _localPivot
+                    .DOLocalRotate(_hitRotation, _hitDuration, RotateMode.FastBeyond360)
+                    .SetEase(Ease.OutBounce)
+            );
+        }
 
-        // 2. Flotación suave arriba/abajo durante _popUpWait sin subsecuencias anidadas
         _hitSequence.Append(
             transform
                 .DOMoveY(_targetTopY + _idleOffsetY / 2, safeStepDuration * 2, false)
@@ -155,6 +217,6 @@ public class TargetController : MonoBehaviour, IDamageable
                 .SetLoops(evenSteps, LoopType.Yoyo)
         );
 
-        _hitSequence.onComplete += OnHide;
+        _hitSequence.OnComplete(OnHide);
     }
 }

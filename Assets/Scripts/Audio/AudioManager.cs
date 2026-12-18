@@ -8,7 +8,7 @@ public class AudioManager : MonoBehaviour
     private const string MusicVolumeName = "MusicVolume";
     private const string SFXVolumeName = "SFXVolume";
     private const string GlobalVolumeName = "GlobalVolume";
-    private const int DefaultVolume = 8;
+    private const int DefaultVolume = 4;
 
     [Header("References")]
     [SerializeField]
@@ -44,6 +44,11 @@ public class AudioManager : MonoBehaviour
     private void Awake()
     {
         _currentMusic = _musicA;
+    }
+
+    void Start()
+    {
+        // _currentMusic = _musicA;
 
         MusicVolume = PlayerPrefs.GetInt(MusicVolumeName, DefaultVolume);
         SFXVolume = PlayerPrefs.GetInt(SFXVolumeName, DefaultVolume);

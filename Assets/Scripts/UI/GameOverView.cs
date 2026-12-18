@@ -31,6 +31,10 @@ public class GameOverView : MonoBehaviour
     {
         if (Services.Instance != null && Services.Instance.GameManager != null)
             Services.Instance.GameManager.StateChanged += OnStateChanged;
+
+
+        _blackFade.alpha = 1;
+        _blackFade.DOFade(0, 1f);
     }
 
     private void OnDisable()

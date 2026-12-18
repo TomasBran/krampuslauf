@@ -329,8 +329,8 @@ Camera:
   m_GameObject: {fileID: 408479300}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -673,6 +673,7 @@ GameObject:
   - component: {fileID: 1846747743}
   - component: {fileID: 1846747742}
   - component: {fileID: 1846747749}
+  - component: {fileID: 1846747750}
   m_Layer: 0
   m_Name: System
   m_TagString: Untagged
@@ -710,7 +711,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c00c46574b395c540ae953a24c746b14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsManager
-  _maxSens: 15
+  _maxSens: 40
   _minSens: 0.2
 --- !u!114 &1846747744
 MonoBehaviour:
@@ -800,10 +801,29 @@ MonoBehaviour:
   _music: {fileID: 8300000, guid: 5303d96682123584e8ce4d8506f01966, type: 3}
   _crowdNoise: {fileID: 8300000, guid: 8994b9ade25f9af4f8e545baa6ab43be, type: 3}
   _dashSound: {fileID: 8300000, guid: cb91854557dc9fc44b88907b2e1ebfd9, type: 3}
-  _hitSound: {fileID: 8300000, guid: 1a43a080541a53449967f6b965588050, type: 3}
+  _hitSound: {fileID: 8300000, guid: 3dc831e9159c680419b5a1e175ca968e, type: 3}
   _damageSound: {fileID: 8300000, guid: b74dc7d73362a9546a449716e0b28356, type: 3}
   _damage2Sound: {fileID: 8300000, guid: 9dfb2fe817046614c96acc229b5f7807, type: 3}
   _deathSound: {fileID: 8300000, guid: ee12492034d860144919f8de760ed7fb, type: 3}
+--- !u!114 &1846747750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1846747741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1dac88a1f73d9442952e00eab5a0de0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StateMusic
+  _gameManager: {fileID: 1846747744}
+  _menuMusic: {fileID: 8300000, guid: 5303d96682123584e8ce4d8506f01966, type: 3}
+  _gameMusic: {fileID: 8300000, guid: b92ed7f7c1ab10543849b6ccb9603205, type: 3}
+  _normal: {fileID: 24500006, guid: 60e56b3176aab084fb0d0e72a978f463, type: 2}
+  _pause: {fileID: -971094676504274629, guid: 60e56b3176aab084fb0d0e72a978f463, type: 2}
+  _gameOver: {fileID: 4076476353164706940, guid: 60e56b3176aab084fb0d0e72a978f463, type: 2}
+  _transitionTime: 0.5
 --- !u!1 &1852400778
 GameObject:
   m_ObjectHideFlags: 0

@@ -56,4 +56,9 @@ public class PauseView : MonoBehaviour
     {
         Services.Instance.GameManager.GoToMainMenu();
     }
+
+    public void Retry()
+    {
+        Services.Instance.GameManager.RestartGame();
+    }
 }

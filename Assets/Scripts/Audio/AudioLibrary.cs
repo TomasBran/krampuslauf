@@ -79,7 +79,7 @@ public class AudioLibrary : MonoBehaviour
 
     public void PlayHitSound()
     {
-        _audioManager.PlaySfx(_hitSound);
+        _audioManager.PlaySfx(_hitSound, true);
     }
 
     public void PlayDamageSound()
